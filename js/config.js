@@ -6,6 +6,9 @@
 
 export const PUBLIC_GOOGLE_FORM_URL =
   'https://script.google.com/macros/s/AKfycbyFYpuZzqwFIaBjktdIIWOEOAoDDhjZ_qrno2EWaOdCE8tTV3iqgSFnFM0ootktIH16/exec'
+export const TRACK_ORDER_URL =
+  'https://script.google.com/macros/s/AKfycbyFYpuZzqwFIaBjktdIIWOEOAoDDhjZ_qrno2EWaOdCE8tTV3iqgSFnFM0ootktIH16/exec?page=track';
+
 export const ORDER_STAGES = [
   'Order Received',
   'Payment Verification',
