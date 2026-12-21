@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#09090B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="UMBRA REX" />
+  <meta name="description" content="UMBRA REX — YOUR STYLE. YOUR VISION. OUR CRAFT. WEAR YOUR IDENTITY. Custom clothing preview studio, customer guidelines, and secure order tracking." />
+  <title>UMBRA REX — Custom Streetwear | WEAR YOUR IDENTITY</title>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/crown-crest.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/royal.css" />
+</head>
+<body>
+  <div class="royal-ambient" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       1. OPENING ANIMATION — UMBRA REX
+       ======================================================================== -->
+  <div id="intro-overlay" class="intro-overlay" role="dialog" aria-modal="true" aria-label="UMBRA REX Opening Animation">
+    <button id="intro-skip-btn" type="button" class="intro-skip" aria-label="Skip opening animation">Skip Intro</button>
+    <div class="intro-stage">
+      <img class="intro-crest" src="./icons/crown-crest.svg" alt="UMBRA REX Royal Crest" />
+      <p class="intro-eyebrow">Royal Custom Streetwear Atelier</p>
+      <h1 class="intro-title">UMBRA REX</h1>
+      <div class="intro-rule" aria-hidden="true"></div>
+      <p class="intro-tagline">YOUR STYLE. YOUR VISION. OUR CRAFT.</p>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       HEADER NAVIGATION (Responsive Desktop / Tablet / Smart TV)
+       ======================================================================== -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <button type="button" class="brand-lockup" data-route="home" aria-label="UMBRA REX Home">
+        <img src="./icons/crown-crest.svg" alt="" width="38" height="38" />
+        <span>
+          <span class="brand-wordmark">UMBRA REX</span>
+          <span class="brand-sub">Wear Your Identity</span>
+        </span>
+      </button>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <button type="button" class="nav-link is-active" data-route="home">Home</button>
+        <button type="button" class="nav-link" data-route="home" data-section="virtual-studio">Virtual Studio</button>
+        <button type="button" class="nav-link" data-route="home" data-section="catalogue">Catalogue</button>
+        <button type="button" class="nav-link" data-route="home" data-section="guidelines">Guidelines</button>
+        <button type="button" class="nav-link" data-route="track">Track Your Order</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="pwa-install-btn" type="button" class="btn btn-outline btn-sm" hidden>Install App</button>
+        <button id="pwa-guide-btn" type="button" class="btn btn-ghost btn-sm" hidden>Get App</button>
+        <a data-shop-now href="#" class="btn btn-royal btn-sm">SHOP NOW</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ======================================================================
+         VIEW 1: HOMEPAGE (Sections 2, Virtual Previewer, Catalogue, 3, 4, 9)
+         ====================================================================== -->
+    <div id="view-home">
+      <!-- 2. HOMEPAGE — BRAND INTRODUCTION -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="royal-pill">Bespoke Streetwear House</span>
+            <h1 class="hero-headline">WEAR YOUR IDENTITY.</h1>
+            <p class="hero-desc">
+              Make your style personal with custom clothing shaped around your vision.
+            </p>
+            <p class="hero-story">
+              <strong>UMBRA REX</strong> is a custom-clothing brand built for creators and individuals who refuse generic templates.
+              Submit your own original artwork or designs you hold full permission to use, preview placement in our Virtual Studio,
+              and collaborate with our review team for verified mockup approval before production begins.
+            </p>
+            <div class="hero-ctas">
+              <a data-shop-now href="#" class="btn btn-royal btn-lg">SHOP NOW</a>
+              <button type="button" class="btn btn-outline btn-lg" data-route="track">TRACK YOUR ORDER</button>
+              <a href="#virtual-studio" class="btn btn-ghost btn-lg" data-go-section="virtual-studio">Open Virtual Studio</a>
+            </div>
+            <p class="hero-brandline">YOUR STYLE. YOUR VISION. OUR CRAFT.</p>
+          </div>
+
+          <div class="hero-showcase">
+            <img class="hero-showcase-crest" src="./icons/crown-crest.svg" alt="UMBRA REX Crest" />
+            <div style="text-align:center;margin-bottom:20px;">
+              <p class="section-kicker" style="margin-bottom:6px;">How UMBRA REX Works</p>
+              <h2 style="font-family:var(--font-display);margin:0;font-size:1.35rem;letter-spacing:0.1em;">FROM VISION TO GARMENT</h2>
+            </div>
+            <div class="journey-grid">
+              <div class="journey-step">
+                <span class="journey-num">01 · PREVIEW</span>
+                <h4>Virtual Studio</h4>
+                <p>Test placement &amp; colour on our garment silhouettes.</p>
+              </div>
+              <div class="journey-step">
+                <span class="journey-num">02 · VERIFY</span>
+                <h4>Check Guidelines</h4>
+                <p>Review artwork rights, size chart &amp; exchange rules.</p>
+              </div>
+              <div class="journey-step">
+                <span class="journey-num">03 · ORDER</span>
+                <h4>Click SHOP NOW</h4>
+                <p>Submit details, artwork &amp; UTR proof via Google Form.</p>
+              </div>
+              <div class="journey-step">
+                <span class="journey-num">04 · TRACK</span>
+                <h4>Verified Progress</h4>
+                <p>Follow all 10 stages securely with your Order Reference.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="container hero-pillars">
+          <div class="pillar-card">
+            <h3>Brand Identity</h3>
+            <p>Crafted in obsidian, charcoal, and royal gold aesthetics—built to turn your personal concept into wearable statement pieces.</p>
+          </div>
+          <div class="pillar-card">
+            <h3>Your Vision, Your Rights</h3>
+            <p>Personalise garments using your own original art or validly licensed designs. UMBRA REX never claims ownership of your artwork.</p>
+          </div>
+          <div class="pillar-card">
+            <h3>Human-Verified Craft</h3>
+            <p>Every order undergoes payment verification, design rights review, and customer mockup confirmation before production starts.</p>
+          </div>
+        </div>
+      </section>
+
+      <hr class="royal-divider" />
+
+      <!-- INTERACTIVE VIRTUAL GARMENT PREVIEWER -->
+      <section id="virtual-studio" class="section">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">Interactive Virtual Experience</p>
+            <h2 class="section-title">Virtual Garment Preview Studio</h2>
+            <p class="section-subtitle">
+              Visualise your authorised artwork and royal monogram on UMBRA REX silhouettes across smartphones, tablets, and desktops before submitting your order.
+            </p>
+          </div>
+
+          <div class="studio-shell">
+            <div class="studio-viewport">
+              <div class="studio-toolbar">
+                <div id="studio-garment-buttons" class="segmented" role="group" aria-label="Garment silhouette"></div>
+                <div class="segmented" role="group" aria-label="Garment view">
+                  <button type="button" class="is-active" data-studio-view="front">Front</button>
+                  <button type="button" data-studio-view="back">Back</button>
+                </div>
+              </div>
+              <div id="studio-canvas-wrap" class="studio-canvas-wrap">
+                <canvas id="studio-canvas" width="520" height="580" aria-label="Interactive virtual garment preview canvas"></canvas>
+              </div>
+              <div style="text-align:center;">
+                <span id="studio-spec-pill" class="studio-spec-pill">Oversized Tee · Obsidian Black · Front · Center</span>
+              </div>
+              <p style="margin:10px 0 0;font-size:0.8rem;color:var(--ink-muted);text-align:center;">
+                Tip: Drag directly on the garment or use Placement Presets below. Preview is a visual guide; final mockup is confirmed by UMBRA REX.
+              </p>
+            </div>
+
+            <div class="royal-card studio-controls">
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Garment Colour</span>
+                  <span id="studio-swatch-name" style="color:var(--ink-primary);font-weight:500;">Obsidian Black</span>
+                </div>
+                <div id="studio-swatches" class="swatch-row"></div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="studio-file-input">Upload Authorised Artwork</label>
+                <label style="display:flex;align-items:flex-start;gap:10px;font-size:0.85rem;color:var(--ink-secondary);cursor:pointer;">
+                  <input id="studio-rights-check" type="checkbox" style="margin-top:3px;" />
+                  <span>I confirm this artwork is my original creation or I hold valid permission/licence to use it (no unauthorised logos, celebrities, or anime/movie characters).</span>
+                </label>
+                <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+                  <input id="studio-file-input" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="input" disabled style="flex:1;min-width:0;max-width:100%;" />
+                  <button id="studio-clear-art" type="button" class="btn btn-ghost btn-sm">Clear Art</button>
+                </div>
+              </div>
+
+              <div class="range-grid">
+                <div class="control-group">
+                  <label class="control-label" for="studio-scale">Scale</label>
+                  <input id="studio-scale" type="range" min="0.4" max="1.6" step="0.05" value="1" />
+                </div>
+                <div class="control-group">
+                  <label class="control-label" for="studio-rotate">Rotation</label>
+                  <input id="studio-rotate" type="range" min="-45" max="45" step="1" value="0" />
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="studio-opacity">Opacity</label>
+                <input id="studio-opacity" type="range" min="0.3" max="1" step="0.05" value="1" />
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Quick Placement Presets</label>
+                <div class="segmented" id="studio-presets" role="group" aria-label="Print placement presets" style="flex-wrap:wrap;">
+                  <button type="button" class="is-active" data-preset="center">Center Chest</button>
+                  <button type="button" data-preset="crest">Left Crest</button>
+                  <button type="button" data-preset="statement">Full Statement</button>
+                </div>
+              </div>
+
+              <div class="field-grid cols-3">
+                <div class="field">
+                  <label for="studio-text">Custom Monogram / Text</label>
+                  <input id="studio-text" class="input" maxlength="28" placeholder="e.g., REX MMXXVI" />
+                </div>
+                <div class="field">
+                  <label for="studio-text-color">Text Ink</label>
+                  <select id="studio-text-color" class="select">
+                    <option value="#D4AF37">Royal Gold</option>
+                    <option value="#F6F3EB">Royal Ivory</option>
+                    <option value="#0B0B0F">Obsidian Ink</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="studio-text-font">Typography</label>
+                  <select id="studio-text-font" class="select">
+                    <option value="serif">Royal Serif</option>
+                    <option value="sans">Modern Street Sans</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:16px;">
+                <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;color:var(--ink-secondary);cursor:pointer;">
+                  <input id="studio-guide-toggle" type="checkbox" checked />
+                  Show Print Zone Guide
+                </label>
+                <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;color:var(--ink-secondary);cursor:pointer;">
+                  <input id="studio-tilt-toggle" type="checkbox" checked />
+                  3D Virtual Perspective Tilt
+                </label>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:10px;padding-top:6px;">
+                <button id="studio-download" type="button" class="btn btn-outline">Download Preview PNG</button>
+                <button id="studio-copy-spec" type="button" class="btn btn-ghost">Copy Design Summary</button>
+                <button id="studio-reset" type="button" class="btn btn-ghost">Reset</button>
+                <a data-shop-now href="#" class="btn btn-royal">Order via SHOP NOW</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="royal-divider" />
+
+      <!-- PRODUCT CATALOGUE & SIZE CHART -->
+      <section id="catalogue" class="section">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">Collection &amp; Fit Verification</p>
+            <h2 class="section-title">Product Catalogue &amp; Size Chart</h2>
+            <p class="section-subtitle">
+              Browse available custom silhouettes and verify your size, colour, and measurements before placing your order.
+            </p>
+          </div>
+
+          <div id="catalogue-grid" class="catalogue-grid"></div>
+
+          <div id="size-chart" style="margin-top:40px;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px;">
+              <div>
+                <h3 style="font-family:var(--font-display);margin:0;font-size:1.35rem;">Standard Body Size Charts</h3>
+                <p id="size-chart-notice" style="margin:4px 0 0;color:var(--ink-secondary);font-size:0.9rem;"></p>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+                <div class="segmented" id="size-chart-tabs" role="group" aria-label="Size chart category">
+                  <button type="button" class="is-active" data-sc-view="both">View Both</button>
+                  <button type="button" data-sc-view="mens">Men's</button>
+                  <button type="button" data-sc-view="womens">Women's</button>
+                </div>
+                <span id="size-chart-unit" class="royal-pill"></span>
+              </div>
+            </div>
+
+            <div id="size-chart-container" class="field-grid cols-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="royal-divider" />
+
+      <!-- 3. CUSTOMER GUIDELINES, RESTRICTIONS AND POLICIES -->
+      <section id="guidelines" class="section">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-kicker">Read Carefully Before Ordering</p>
+            <h2 class="section-title">Customer Guidelines, Restrictions &amp; Policies</h2>
+            <p class="section-subtitle">
+              Every UMBRA REX piece is made to order. Please review all four policy pillars before clicking SHOP NOW.
+            </p>
+          </div>
+
+          <div class="policy-grid">
+            <article class="policy-card">
+              <h3>3.1 Artwork &amp; Copyright</h3>
+              <ul class="policy-list">
+                <li>Customers may submit artwork they created themselves or artwork they have permission or a valid licence to use.</li>
+                <li>We <strong>do not accept</strong> unauthorised copyrighted artwork, logos, trademarks, celebrity images, movie/anime characters, or other creators' designs.</li>
+                <li>The customer is responsible for ensuring they have the necessary rights to use submitted artwork.</li>
+                <li>UMBRA REX may request proof of permission and may reject or cancel designs that appear to infringe another party's rights.</li>
+                <li><strong>UMBRA REX does not claim ownership</strong> of customer-submitted artwork.</li>
+              </ul>
+            </article>
+
+            <article class="policy-card">
+              <h3>3.2 Custom Order &amp; Measurements</h3>
+              <ul class="policy-list">
+                <li>Customers must check the size chart and carefully verify their selected size, colour, measurements, and order details before submitting.</li>
+                <li>Changes or errors caused by incorrect information supplied by the customer may not qualify for an exchange.</li>
+                <li>Custom orders must be reviewed and approved before production begins.</li>
+              </ul>
+            </article>
+
+            <article class="policy-card">
+              <h3>3.3 Exchange Conditions</h3>
+              <ul class="policy-list">
+                <li>An exchange is considered only if the item delivered by UMBRA REX has a <strong>size mismatch, colour mismatch, or damage</strong> compared with the order confirmed by UMBRA REX.</li>
+                <li>The customer must report the issue within <strong>30 minutes of receiving the item</strong> and provide clear photos/videos.</li>
+                <li>UMBRA REX will review and verify the claim before deciding the appropriate resolution.</li>
+                <li><strong>No return or exchange</strong> is offered for change of mind, personal preference, or incorrect measurements/details supplied by the customer.</li>
+              </ul>
+            </article>
+
+            <article class="policy-card">
+              <h3>3.4 Payment &amp; Approval</h3>
+              <ul class="policy-list">
+                <li>Customers must follow the payment instructions shown in the order form and submit the UTR/transaction reference and payment proof.</li>
+                <li>Payment is subject to verification; an order is never treated as paid or confirmed until payment has been checked.</li>
+                <li>The team reviews submitted details and design, then contacts the customer for mockup/confirmation where applicable.</li>
+                <li>Production begins only after order details, payment, and design have been verified and approved.</li>
+                <li><em>Security notice: UMBRA REX never collects UPI PINs, OTPs, card PINs, or bank passwords.</em></li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <hr class="royal-divider" />
+
+      <!-- 4. SHOP NOW — GOOGLE FORM CONNECTION (End of Homepage Content) -->
+      <section class="section">
+        <div class="container">
+          <div class="shop-banner">
+            <span class="royal-pill" style="margin-bottom:14px;">Ready to Create</span>
+            <h2 class="section-title" style="margin-bottom:12px;">WEAR YOUR IDENTITY.</h2>
+            <p class="section-subtitle" style="max-width:620px;margin:0 auto 26px;">
+              Make your style personal with custom clothing shaped around your vision. Opening <strong>SHOP NOW</strong> launches our official Google Form in a new tab so you can return here anytime.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px;">
+              <a data-shop-now href="#" class="btn btn-royal btn-lg">SHOP NOW</a>
+              <button type="button" class="btn btn-outline btn-lg" data-route="track">TRACK YOUR ORDER</button>
+            </div>
+            <p class="hero-brandline" style="margin-top:24px;">YOUR STYLE. YOUR VISION. OUR CRAFT.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         VIEW 2: CUSTOMER ORDER TRACKING (Section 5)
+         ====================================================================== -->
+    <div id="view-track" hidden>
+      <section class="section">
+        <div class="container" style="max-width:920px;">
+          <div class="section-header">
+            <p class="section-kicker">Private &amp; Verified Order Status</p>
+            <h2 class="section-title">TRACK YOUR ORDER</h2>
+            <p class="section-subtitle">
+              Enter your unique <strong>Order Reference Number</strong> along with your verified <strong>Email or Phone Number</strong>—or open the order-specific secure link sent to you after verification.
+            </p>
+          </div>
+
+          <div class="royal-card" style="margin-bottom:24px;">
+            <form id="track-order-form" class="field-grid">
+              <div class="field-grid cols-2">
+                <div class="field">
+                  <label for="track-ref-input">Order Reference Number</label>
+                  <input id="track-ref-input" class="input mono" required placeholder="e.g., UR-2026-XXXXX" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label for="track-contact-input">Verified Email or Phone Number</label>
+                  <input id="track-contact-input" class="input" required placeholder="Email or 10-digit phone used on order" autocomplete="off" />
+                </div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+                <p id="support-info-line" style="margin:0;font-size:0.84rem;color:var(--ink-muted);"></p>
+                <button type="submit" class="btn btn-royal">Verify &amp; View Order</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="track-feedback" class="notice-box" hidden></div>
+          <div id="track-result" hidden></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         VIEW 3: HIDDEN OWNER / ADMIN DASHBOARD (Sections 6 & 7)
+         ====================================================================== -->
+    <div id="view-admin" hidden>
+      <section class="section">
+        <div class="container" style="max-width:1040px;">
+          <div class="section-header">
+            <p class="section-kicker">Restricted Owner Area</p>
+            <h2 class="section-title">UMBRA REX Owner Dashboard</h2>
+            <p class="section-subtitle">
+              Verify payments, approve artwork &amp; mockups, manage the 10 order stages, connect Qikink fulfilment/shipment details, and update your catalogue.
+            </p>
+            <span id="admin-backend-badge" class="royal-pill" style="margin-top:12px;">Checking backend...</span>
+          </div>
+
+          <!-- Owner Login Card -->
+          <div id="admin-auth-card" class="royal-card" style="max-width:520px;">
+            <p id="admin-auth-mode-note" class="notice-box" style="margin-top:0;"></p>
+            <form id="admin-auth-form" class="field-grid">
+              <div id="admin-email-wrap" class="field" hidden>
+                <label for="admin-email">Owner Email</label>
+                <input id="admin-email" type="email" class="input" autocomplete="username" />
+              </div>
+              <div class="field">
+                <label id="admin-pass-label" for="admin-pass">Owner Passcode</label>
+                <input id="admin-pass" type="password" class="input" required minlength="6" autocomplete="current-password" />
+              </div>
+              <button id="admin-auth-submit" type="submit" class="btn btn-royal">Unlock Owner Dashboard</button>
+            </form>
+          </div>
+
+          <!-- Authenticated Workspace -->
+          <div id="admin-workspace" hidden>
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;">
+              <div class="admin-tabs" style="margin:0;">
+                <button type="button" class="btn btn-outline btn-sm is-active" data-admin-tab="orders">Orders &amp; Qikink</button>
+                <button type="button" class="btn btn-outline btn-sm" data-admin-tab="catalogue">Catalogue &amp; Size Chart</button>
+                <button type="button" class="btn btn-outline btn-sm" data-admin-tab="backend">Backend &amp; Qikink Setup</button>
+              </div>
+              <button id="admin-signout" type="button" class="btn btn-ghost btn-sm">Sign Out</button>
+            </div>
+
+            <!-- Tab 1: Orders -->
+            <div data-admin-panel="orders">
+              <div class="royal-card" style="margin-bottom:22px;">
+                <h3 style="font-family:var(--font-display);margin:0 0 14px;">Register Order from Google Form</h3>
+                <form id="admin-create-order-form" class="field-grid">
+                  <div class="field-grid cols-3">
+                    <div class="field">
+                      <label for="new-name">Customer Name</label>
+                      <input id="new-name" class="input" required />
+                    </div>
+                    <div class="field">
+                      <label for="new-email">Customer Email</label>
+                      <input id="new-email" type="email" class="input" />
+                    </div>
+                    <div class="field">
+                      <label for="new-phone">Customer Phone</label>
+                      <input id="new-phone" class="input" placeholder="10-digit mobile" />
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="new-address">Delivery Address (Private — Owner Only)</label>
+                    <input id="new-address" class="input" />
+                  </div>
+                  <div class="field-grid cols-3">
+                    <div class="field">
+                      <label for="new-item">Item / Product Type</label>
+                      <input id="new-item" class="input" required placeholder="e.g., Custom Oversized Tee" />
+                    </div>
+                    <div class="field">
+                      <label for="new-category">Category</label>
+                      <input id="new-category" class="input" value="Custom Streetwear" />
+                    </div>
+                    <div class="field">
+                      <label for="new-qty">Quantity</label>
+                      <input id="new-qty" type="number" min="1" value="1" class="input" required />
+                    </div>
+                  </div>
+                  <div class="field-grid cols-2">
+                    <div class="field">
+                      <label for="new-size">Size</label>
+                      <input id="new-size" class="input" required placeholder="e.g., L" />
+                    </div>
+                    <div class="field">
+                      <label for="new-colour">Colour</label>
+                      <input id="new-colour" class="input" required placeholder="e.g., Obsidian Black" />
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="new-design">Custom Design Summary (Shown on Tracking Page)</label>
+                    <input id="new-design" class="input" required placeholder="e.g., Back graphic + front monogram" />
+                  </div>
+                  <div class="field-grid cols-3">
+                    <div class="field">
+                      <label for="new-utr">UTR / Transaction Ref (Private)</label>
+                      <input id="new-utr" class="input mono" />
+                    </div>
+                    <div class="field">
+                      <label for="new-pay-link">Payment Proof Link (Private)</label>
+                      <input id="new-pay-link" type="url" class="input" placeholder="https://drive.google.com/..." />
+                    </div>
+                    <div class="field">
+                      <label for="new-art-link">Uploaded Artwork Link (Private)</label>
+                      <input id="new-art-link" type="url" class="input" placeholder="https://drive.google.com/..." />
+                    </div>
+                  </div>
+                  <div>
+                    <button type="submit" class="btn btn-royal">Generate Unique Order Reference &amp; Register</button>
+                  </div>
+                </form>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;">
+                <h3 style="font-family:var(--font-display);margin:0;">Registered Orders</h3>
+                <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+                  <input id="admin-order-search" class="input" placeholder="Search ref, customer, stage..." style="width:min(240px,100%);padding:9px 12px;" />
+                  <button id="admin-create-sample" type="button" class="btn btn-outline btn-sm" hidden>Create Sample Test Order</button>
+                </div>
+              </div>
+              <div id="admin-order-list" class="admin-order-list"></div>
+              <div id="admin-order-editor" hidden></div>
+            </div>
+
+            <!-- Tab 2: Catalogue & Size Chart -->
+            <div data-admin-panel="catalogue" hidden>
+              <div class="royal-card field-grid">
+                <h3 style="font-family:var(--font-display);margin:0;">Catalogue &amp; Size Chart Editor</h3>
+                <p style="margin:0;color:var(--ink-secondary);font-size:0.9rem;">
+                  Edit your verified product prices, colours, sizes, and exact garment measurements below. Changes immediately update the public Catalogue and Size Chart.
+                </p>
+
+                <div style="display:grid;gap:12px;">
+                  <h4 style="margin:0;font-size:0.9rem;color:var(--gold-bright);text-transform:uppercase;letter-spacing:0.1em;">Quick Visual Product Prices &amp; Notes</h4>
+                  <div id="admin-visual-catalogue" style="display:grid;gap:10px;"></div>
+                </div>
+
+                <div style="display:grid;gap:12px;">
+                  <h4 style="margin:0;font-size:0.9rem;color:var(--gold-bright);text-transform:uppercase;letter-spacing:0.1em;">Quick Visual Size Chart Editor</h4>
+                  <div class="field-grid cols-2">
+                    <div class="field">
+                      <label for="admin-sc-unit">Measurement Unit</label>
+                      <input id="admin-sc-unit" class="input" placeholder="e.g., Inches" />
+                    </div>
+                    <div class="field">
+                      <label for="admin-sc-notice">Size Chart Notice</label>
+                      <input id="admin-sc-notice" class="input" />
+                    </div>
+                  </div>
+                  <div id="admin-visual-sizechart" style="display:grid;gap:16px;"></div>
+                </div>
+
+                <details style="border:1px solid var(--gold-border);border-radius:var(--radius-sm);padding:12px;">
+                  <summary style="cursor:pointer;font-weight:600;color:var(--gold-bright);">Advanced JSON Editor (Bulk Paste Catalogue / Size Chart)</summary>
+                  <div class="field-grid" style="margin-top:12px;">
+                    <div class="field">
+                      <label for="admin-catalogue-json">Catalogue JSON</label>
+                      <textarea id="admin-catalogue-json" class="textarea mono" style="min-height:180px;"></textarea>
+                    </div>
+                    <div class="field">
+                      <label for="admin-sizechart-json">Size Chart JSON</label>
+                      <textarea id="admin-sizechart-json" class="textarea mono" style="min-height:160px;"></textarea>
+                    </div>
+                  </div>
+                </details>
+
+                <div class="field-grid cols-2">
+                  <div class="field">
+                    <label for="admin-support-note">Tracking Page Support Note</label>
+                    <input id="admin-support-note" class="input" />
+                  </div>
+                  <div class="field">
+                    <label for="admin-support-channel">Official Support Contact (Optional)</label>
+                    <input id="admin-support-channel" class="input" placeholder="e.g., support@yourdomain.com" />
+                  </div>
+                </div>
+                <div>
+                  <button id="admin-save-site-config" type="button" class="btn btn-royal">Save Catalogue &amp; Size Chart</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 3: Backend & Qikink Setup -->
+            <div data-admin-panel="backend" hidden>
+              <div class="royal-card field-grid">
+                <h3 style="font-family:var(--font-display);margin:0;">Firebase Cloud Backend &amp; Qikink Status</h3>
+                <div class="notice-box">
+                  <strong>Qikink Integration Readiness:</strong> Automatic Qikink synchronisation requires your Qikink Developer API &amp; Webhook credentials from your Qikink Dashboard plus deploying the included serverless template (<span class="mono">functions/qikink-sync.js</span>). Until tested and verified, keep fulfilment in Manual/Assisted mode under Orders &amp; Qikink.
+                </div>
+                <div class="field">
+                  <label for="admin-firebase-json">Firebase Web App Config JSON (apiKey, authDomain, projectId, appId...)</label>
+                  <textarea id="admin-firebase-json" class="textarea mono" style="min-height:170px;" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'></textarea>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:12px;">
+                  <button id="admin-save-firebase" type="button" class="btn btn-royal">Connect Firebase Cloud</button>
+                  <button id="admin-clear-firebase" type="button" class="btn btn-ghost">Use Local Secure Sandbox</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="royal-footer">
+    <div class="container footer-inner">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <img id="footer-secret-crest" class="secret-crest" src="./icons/crown-crest.svg" alt="UMBRA REX" width="32" height="32" />
+        <div>
+          <strong style="font-family:var(--font-display);letter-spacing:0.14em;">UMBRA REX</strong>
+          <div style="font-size:0.8rem;color:var(--ink-muted);">YOUR STYLE. YOUR VISION. OUR CRAFT. · WEAR YOUR IDENTITY.</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;">
+        <a href="#guidelines" data-route="home" data-section="guidelines">Guidelines &amp; Exchange Policy</a>
+        <a href="#track" data-route="track">Track Your Order</a>
+        <a data-shop-now href="#" class="btn btn-outline btn-sm">SHOP NOW</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile / Tablet Bottom App Dock -->
+  <nav class="mobile-dock" aria-label="App navigation">
+    <button type="button" class="dock-item is-active" data-route="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>
+      <span>Home</span>
+    </button>
+    <button type="button" class="dock-item" data-route="home" data-section="virtual-studio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 4v10l-7 4-7-4V7l7-4z"/><path d="M12 12l7-4M12 12v9M12 12L5 8"/></svg>
+      <span>Virtual</span>
+    </button>
+    <button type="button" class="dock-item" data-route="track">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="17.5" cy="18.5" r="1.5"/></svg>
+      <span>Track</span>
+    </button>
+    <a data-shop-now href="#" class="dock-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      <span>Shop Now</span>
+    </a>
+  </nav>
+
+  <div id="install-guide-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="install-modal-title" hidden>
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;">
+        <h3 id="install-modal-title" style="font-family:var(--font-display);margin:0;color:var(--gold-bright);">Install UMBRA REX App</h3>
+        <button id="install-guide-close" type="button" class="btn btn-ghost btn-sm">Close</button>
+      </div>
+      <p style="margin:0 0 12px;color:var(--ink-secondary);font-size:0.92rem;">
+        UMBRA REX works as a full-screen app on phones, tablets, desktops, and smart TV browsers:
+      </p>
+      <ul class="policy-list">
+        <li><strong>Android (Chrome / Edge):</strong> Tap the browser menu (⋮) → <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
+        <li><strong>iPhone &amp; iPad (Safari):</strong> Tap the <strong>Share</strong> icon → <strong>Add to Home Screen</strong>.</li>
+        <li><strong>Windows / macOS (Chrome / Edge):</strong> Click the <strong>Install</strong> icon in the address bar.</li>
+        <li><strong>Smart TVs &amp; Tablets:</strong> Bookmark or pin to your home launcher; full remote/keyboard focus navigation is built in.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="app-toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

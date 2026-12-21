@@ -1,0 +1,131 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model (UMBRA REX)
+// ===============================================================
+//
+// Collection: site_config
+// Document ID: "public"
+// Fields:
+//   - catalogue: list (required) - public product catalogue items
+//   - sizeChart: map (required) - public garment measurement chart
+//   - supportInfo: map (optional) - tracking page support notice
+//
+// Collection: order_tracking
+// Document ID: 64-char lowercase hex SHA-256 capability key
+//   (computed from "UMBRA_CONTACT:<REF>:<CONTACT>" or "UMBRA_TOKEN:<REF>:<TOKEN>")
+// Fields (PII-free projection ONLY — no addresses, phones, emails, artwork URLs, or payment proofs):
+//   - orderRef: string (required, <= 40)
+//   - orderDate: string (required, <= 32)
+//   - itemType: string (required, <= 120)
+//   - category: string (required, <= 80)
+//   - quantity: int (required, >= 1)
+//   - size: string (required, <= 24)
+//   - colour: string (required, <= 48)
+//   - customDesignSummary: string (required, <= 300)
+//   - paymentStatus: string (required: "Pending Verification" | "Verified" | "Action Required")
+//   - currentStageIndex: int (required, 0..9)
+//   - currentStage: string (required, <= 64)
+//   - completedStageDates: map (required)
+//   - statusUpdateDate: string (required, <= 48)
+//   - carrier: string (optional, <= 80)
+//   - trackingNumber: string (optional, <= 80)
+//   - trackingLink: string (optional, <= 500)
+//   - estimatedDeliveryDate: string (optional, <= 32)
+//   - customerNote: string (optional, <= 500)
+//
+// Collection: orders_private
+// Document ID: orderRef (e.g., "UR-2026-XXXXX")
+// Fields: full customer PII, UTR, payment proof URL, artwork URL, Qikink payload, auditTrail.
+//   Strictly owner/admin-only.
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Admin requires non-anonymous authenticated owner account with custom admin claim
+    // (Set custom claim { admin: true } via Firebase Admin SDK, or restrict to your owner UID/email).
+    function isAdmin() {
+      return isAuthenticated()
+        && request.auth.token.firebase.sign_in_provider != 'anonymous'
+        && request.auth.token.admin == true;
+    }
+
+    function isValidSiteConfig(data) {
+      return data.keys().hasAll(['catalogue', 'sizeChart'])
+        && data.catalogue is list
+        && data.sizeChart is map;
+    }
+
+    function isValidTrackingProjection(data) {
+      return data.keys().hasAll([
+          'orderRef', 'orderDate', 'itemType', 'category', 'quantity',
+          'size', 'colour', 'customDesignSummary', 'paymentStatus',
+          'currentStageIndex', 'currentStage', 'completedStageDates', 'statusUpdateDate'
+        ])
+        && data.orderRef is string && data.orderRef.size() > 0 && data.orderRef.size() <= 40
+        && data.orderDate is string && data.orderDate.size() <= 32
+        && data.itemType is string && data.itemType.size() <= 120
+        && data.category is string && data.category.size() <= 80
+        && data.quantity is int && data.quantity >= 1 && data.quantity <= 1000
+        && data.size is string && data.size.size() <= 24
+        && data.colour is string && data.colour.size() <= 48
+        && data.customDesignSummary is string && data.customDesignSummary.size() <= 300
+        && data.paymentStatus in ['Pending Verification', 'Verified', 'Action Required']
+        && data.currentStageIndex is int && data.currentStageIndex >= 0 && data.currentStageIndex <= 9
+        && data.currentStage is string && data.currentStage.size() <= 64
+        && data.completedStageDates is map
+        && data.statusUpdateDate is string && data.statusUpdateDate.size() <= 48
+        && (!('customerEmail' in data))
+        && (!('customerPhone' in data))
+        && (!('shippingAddress' in data))
+        && (!('utrReference' in data))
+        && (!('paymentProofLink' in data))
+        && (!('artworkLink' in data));
+    }
+
+    function isValidPrivateOrder(data) {
+      return data.keys().hasAll(['orderRef', 'customerName', 'itemType', 'paymentStatus', 'currentStageIndex'])
+        && data.orderRef is string && data.orderRef.size() > 0 && data.orderRef.size() <= 40
+        && data.customerName is string && data.customerName.size() <= 120
+        && data.itemType is string && data.itemType.size() <= 120
+        && data.paymentStatus in ['Pending Verification', 'Verified', 'Action Required']
+        && data.currentStageIndex is int && data.currentStageIndex >= 0 && data.currentStageIndex <= 9;
+    }
+
+    // Public-safe site configuration (requires Firebase auth, including Anonymous Auth)
+    match /site_config/{docId} {
+      allow get: if isAuthenticated() && docId == 'public';
+      allow list: if isAdmin();
+      allow create, update: if isAdmin() && docId == 'public' && isValidSiteConfig(request.resource.data);
+      allow delete: if false;
+    }
+
+    // Privacy-protected customer tracking projections:
+    // - Listing all orders is strictly blocked for customers.
+    // - Single-doc get requires authenticated session AND a valid 64-char SHA-256 lookup key.
+    match /order_tracking/{lookupHash} {
+      allow get: if isAuthenticated() && lookupHash.matches('^[a-f0-9]{64}$');
+      allow list: if isAdmin();
+      allow create, update: if isAdmin() && lookupHash.matches('^[a-f0-9]{64}$') && isValidTrackingProjection(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // Full private order records (PII, UTR, artwork/payment proof links, audit trail)
+    match /orders_private/{orderRef} {
+      allow read: if isAdmin();
+      allow create, update: if isAdmin() && isValidPrivateOrder(request.resource.data);
+      allow delete: if false;
+    }
+  }
+}
