@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="UMBRA REX Royal Crest">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6E29B"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#9A761D"/>
+    </linearGradient>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141419"/>
+      <stop offset="100%" stop-color="#070709"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bgGrad)"/>
+  <rect x="20" y="20" width="472" height="472" rx="82" fill="none" stroke="url(#goldGrad)" stroke-width="4" opacity="0.45"/>
+  <!-- Royal Crown -->
+  <path d="M124 228 L150 132 L212 184 L256 106 L300 184 L362 132 L388 228 Z" fill="none" stroke="url(#goldGrad)" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="150" cy="120" r="9" fill="#F6E29B"/>
+  <circle cx="256" cy="94" r="11" fill="#F6E29B"/>
+  <circle cx="362" cy="120" r="9" fill="#F6E29B"/>
+  <rect x="122" y="244" width="268" height="14" rx="7" fill="url(#goldGrad)"/>
+  <!-- Monogram U R -->
+  <text x="256" y="366" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="112" letter-spacing="14" fill="url(#goldGrad)">UR</text>
+</svg>
