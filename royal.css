@@ -177,7 +177,8 @@ a:hover {
 }
 
 .intro-title {
-  font-family: var(--font-display);
+  font-family: "Cinzel", Georgia, serif;
+  font-feature-settings: "liga" 0;
   font-size: clamp(1.85rem, 6.2vw, 3.6rem);
   font-weight: 700;
   letter-spacing: 0.14em;
