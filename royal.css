@@ -180,6 +180,9 @@ a:hover {
   font-weight: 700;
   letter-spacing: 0.14em;
   padding-right: 0.14em;
+  display: inline-block;
+  width: max-content;
+  max-width: 100%;
   margin: 0;
   line-height: 1.15;
   background: linear-gradient(135deg, #fff8dc 0%, #d4af37 48%, #9c7a1f 100%);
