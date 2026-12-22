@@ -176,11 +176,12 @@ a:hover {
 
 .intro-title {
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 8vw, 5.2rem);
+  font-size: clamp(1.85rem, 6.2vw, 3.6rem);
   font-weight: 700;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.14em;
+  padding-right: 0.14em;
   margin: 0;
-  line-height: 1.05;
+  line-height: 1.15;
   background: linear-gradient(135deg, #fff8dc 0%, #d4af37 48%, #9c7a1f 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -189,6 +190,7 @@ a:hover {
   transform: translateY(12px);
   animation: royalTitleReveal 950ms cubic-bezier(0.22, 1, 0.36, 1) 420ms forwards;
 }
+
 
 .intro-rule {
   width: 0;
