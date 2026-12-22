@@ -74,6 +74,7 @@ function renderCatalogueAndSizeChart(siteCfg) {
       .map(
         (item) => `
         <article class="product-card">
+          ${item.image ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" style="width:100%;height:240px;object-fit:cover;border-radius:10px;margin-bottom:12px;border:1px solid var(--gold-border-strong);" loading="lazy" />` : ''}
           <span class="product-tag">${escapeHtml(item.category)}</span>
           <h3>${escapeHtml(item.name)}</h3>
           <p class="product-meta"><strong>Sizes:</strong> ${escapeHtml((item.sizes || []).join(', '))}</p>
