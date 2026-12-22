@@ -34,11 +34,12 @@ export const PAYMENT_STATUSES = [
  * or directly here once verified against the existing Netlify catalogue.
  */
 export const DEFAULT_CATALOGUE = [
-   {
+   export const DEFAULT_CATALOGUE = [
+  {
     id: 'oversized-tee',
     category: 'Custom Streetwear • 240 GSM',
     name: 'Custom Oversized Tee (240 GSM)',
-    image: './js/classic-tee.jpg.jpg',
+    image: './js/oversized-tee.jpg',
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colours: ['Black', 'White', 'Navy Blue'],
     priceLabel: '₹799 (Free Shipping)',
@@ -68,7 +69,7 @@ export const DEFAULT_CATALOGUE = [
     id: 'trilayer-hoodie',
     category: 'Custom Outerwear • 300 GSM',
     name: 'Custom TriLayer Hoodie (300 GSM)',
-    image: './js/heavy hoodie.jpg (2).jpg',
+    image: './js/trilayer-hoodie.jpg',
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colours: ['Black', 'White', 'Navy Blue'],
     priceLabel: '₹1,349 (Free Shipping)',
@@ -98,7 +99,7 @@ export const DEFAULT_CATALOGUE = [
     id: 'baggy-sweatpants',
     category: 'Custom Bottomwear • 260 GSM',
     name: 'Custom Baggy Sweatpants (260 GSM)',
-    image: './js/joggers.jpg.jpg',
+    image: './js/baggy-pants.jpg',
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colours: ['Black', 'White', 'Navy Blue'],
     priceLabel: '₹1,099 (Free Shipping)',
