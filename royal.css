@@ -267,6 +267,9 @@ a:hover {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .intro-rule {
     width: min(320px, 72vw);
   }
 }
