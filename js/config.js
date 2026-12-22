@@ -36,39 +36,73 @@ export const PAYMENT_STATUSES = [
 export const DEFAULT_CATALOGUE = [
   {
     id: 'oversized-tee',
-    category: 'Custom Streetwear',
-    name: 'Custom Oversized Tee',
-    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
-    colours: ['Obsidian Black', 'Charcoal Slate', 'Royal Ivory', 'Deep Espresso'],
-    priceLabel: 'Confirmed in Official Order Form',
-    notes: 'Preview your custom artwork placement in the Virtual Studio before ordering via SHOP NOW.'
+    category: 'Custom Streetwear • 240 GSM',
+    name: 'Custom Oversized Tee (240 GSM)',
+    image: './oversized-tee.jpg',
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    colours: ['Black', 'White', 'Navy Blue'],
+    priceLabel: '₹799 (Free Shipping)',
+    notes: '240 GSM 100% heavy combed cotton. Preview your custom artwork in the Virtual Studio before ordering via SHOP NOW.'
   },
   {
     id: 'classic-tee',
-    category: 'Custom Streetwear',
-    name: 'Custom Classic Tee',
-    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
-    colours: ['Obsidian Black', 'Charcoal Slate', 'Royal Ivory', 'Midnight Navy'],
-    priceLabel: 'Confirmed in Official Order Form',
-    notes: 'Verify your chosen size, colour, and print placement in the official order form.'
+    category: 'Custom Streetwear • 180 GSM',
+    name: 'Custom Regular Fit Tee (180 GSM)',
+    image: './classic-tee.jpg',
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    colours: ['Black', 'White', 'Navy Blue'],
+    priceLabel: '₹649 (Free Shipping)',
+    notes: '180 GSM 100% breathable cotton. Available in vibrant DTF or ultra-soft DTG printing.'
   },
   {
     id: 'heavyweight-hoodie',
-    category: 'Custom Outerwear',
-    name: 'Custom Hoodie',
-    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
-    colours: ['Obsidian Black', 'Charcoal Slate', 'Royal Burgundy', 'Forest Shadow'],
-    priceLabel: 'Confirmed in Official Order Form',
-    notes: 'Front and back virtual preview supported; final mockup is confirmed by UMBRA REX before production.'
+    category: 'Custom Outerwear • 400 GSM',
+    name: 'Custom Oversized Hoodie (400 GSM)',
+    image: './heavy-hoodie.jpg',
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    colours: ['Black', 'White', 'Navy Blue'],
+    priceLabel: '₹1,649 (Free Shipping)',
+    notes: '400 GSM ultra-heavyweight cotton fleece. Front, back, or both-sides printing supported.'
+  },
+  {
+    id: 'trilayer-hoodie',
+    category: 'Custom Outerwear • 300 GSM',
+    name: 'Custom TriLayer Hoodie (300 GSM)',
+    image: './heavy-hoodie.jpg',
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    colours: ['Black', 'White', 'Navy Blue'],
+    priceLabel: '₹1,349 (Free Shipping)',
+    notes: '300 GSM TriLayer cotton fleece with smooth print surface and structured hood.'
   },
   {
     id: 'crewneck-sweatshirt',
-    category: 'Custom Outerwear',
-    name: 'Custom Sweatshirt',
-    sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
-    colours: ['Obsidian Black', 'Charcoal Slate', 'Royal Ivory'],
-    priceLabel: 'Confirmed in Official Order Form',
-    notes: 'Verify size chart measurements and artwork rights before submitting.'
+    category: 'Custom Outerwear • 300 GSM',
+    name: 'Custom TriLayer Sweatshirt (300 GSM)',
+    image: './sweatshirt.jpg',
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    colours: ['Black', 'White', 'Navy Blue'],
+    priceLabel: '₹1,149 (Free Shipping)',
+    notes: '300 GSM TriLayer cotton fleece crewneck. Instant AI artwork verification before order.'
+  },
+  {
+    id: 'comfort-joggers',
+    category: 'Custom Bottomwear • 260 GSM',
+    name: 'Custom TriLayer Joggers (260 GSM)',
+    image: './joggers.jpg',
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    colours: ['Black', 'White', 'Navy Blue'],
+    priceLabel: '₹999 (Free Shipping)',
+    notes: '260 GSM cotton joggers with custom Left Thigh / Pocket or Right Leg artwork placement.'
+  },
+  {
+    id: 'baggy-sweatpants',
+    category: 'Custom Bottomwear • 260 GSM',
+    name: 'Custom Baggy Sweatpants (260 GSM)',
+    image: './baggy-pants.jpg',
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    colours: ['Black', 'White', 'Navy Blue'],
+    priceLabel: '₹1,099 (Free Shipping)',
+    notes: '260 GSM relaxed loose-fit baggy sweatpants with custom thigh/leg graphic printing.'
   }
 ];
 
