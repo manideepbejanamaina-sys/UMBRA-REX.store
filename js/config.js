@@ -58,7 +58,7 @@ export const PAYMENT_STATUSES = [
     id: 'heavyweight-hoodie',
     category: 'Custom Outerwear • 400 GSM',
     name: 'Custom Oversized Hoodie (400 GSM)',
-    image: './js/heavy-hoodie.jpg.jpg',
+    image: './js/singlecolor-heavy-hoodie.jpg.jpg',
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colours: ['Black', 'White', 'Navy Blue'],
     priceLabel: '₹1,649 (Free Shipping)',
