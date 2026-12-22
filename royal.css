@@ -151,8 +151,10 @@ a:hover {
 
 .intro-stage {
   text-align: center;
-  max-width: 680px;
-  position: relative;
+  width:100%;
+  max-width:900px;
+  overflow:visible;
+  
 }
 
 .intro-crest {
