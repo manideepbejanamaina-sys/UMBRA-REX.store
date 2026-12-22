@@ -3,6 +3,7 @@ const CACHE_NAME = 'umbra-rex-pwa-v15';
 const APP_SHELL = [
   './',
   './index.html',
+  './policies.html',
   './manifest.webmanifest',
   './styles/royal.css',
   './js/config.js',
