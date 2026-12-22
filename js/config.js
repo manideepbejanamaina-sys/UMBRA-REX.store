@@ -33,13 +33,12 @@ export const PAYMENT_STATUSES = [
  * Owner can update exact prices, colours, sizes, and descriptions in the Owner Dashboard
  * or directly here once verified against the existing Netlify catalogue.
  */
-export const DEFAULT_CATALOGUE = [
    export const DEFAULT_CATALOGUE = [
   {
     id: 'oversized-tee',
     category: 'Custom Streetwear • 240 GSM',
     name: 'Custom Oversized Tee (240 GSM)',
-    image: './js/oversized-tee.jpg',
+    image: './js/oversized-tee.jpg.jpg',
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colours: ['Black', 'White', 'Navy Blue'],
     priceLabel: '₹799 (Free Shipping)',
@@ -59,7 +58,7 @@ export const DEFAULT_CATALOGUE = [
     id: 'heavyweight-hoodie',
     category: 'Custom Outerwear • 400 GSM',
     name: 'Custom Oversized Hoodie (400 GSM)',
-    image: './js/heavy hoodie.jpg (2).jpg',
+    image: './js/heavy-hoodie.jpg.jpg',
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colours: ['Black', 'White', 'Navy Blue'],
     priceLabel: '₹1,649 (Free Shipping)',
@@ -69,7 +68,7 @@ export const DEFAULT_CATALOGUE = [
     id: 'trilayer-hoodie',
     category: 'Custom Outerwear • 300 GSM',
     name: 'Custom TriLayer Hoodie (300 GSM)',
-    image: './js/trilayer-hoodie.jpg',
+    image: './js/heavy-hoodie.jpg (2).jpg',
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colours: ['Black', 'White', 'Navy Blue'],
     priceLabel: '₹1,349 (Free Shipping)',
@@ -99,12 +98,12 @@ export const DEFAULT_CATALOGUE = [
     id: 'baggy-sweatpants',
     category: 'Custom Bottomwear • 260 GSM',
     name: 'Custom Baggy Sweatpants (260 GSM)',
-    image: './js/baggy-pants.jpg',
+    image: './js/baggy-pants.jpg.jpg',
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colours: ['Black', 'White', 'Navy Blue'],
     priceLabel: '₹1,099 (Free Shipping)',
     notes: '260 GSM relaxed loose-fit baggy sweatpants with custom thigh/leg graphic printing.'
-  }
+  } 
 ];
 
 /**
