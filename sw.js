@@ -1,5 +1,5 @@
 /* UMBRA REX Progressive Web App Service Worker */
-const CACHE_NAME = 'umbra-rex-pwa-v19';
+const CACHE_NAME = 'umbra-rex-pwa-v22';
 const APP_SHELL = [
   './',
   './index.html',
