@@ -3,13 +3,48 @@
   const STORAGE_KEY = "umbra_rex_store_cart_v1";
 
   const ITEMS = [
-    { name: "Regular Fit T-Shirt (180 GSM)", price: 899 },
-    { name: "Oversized T-Shirt (240 GSM)", price: 949 },
-    { name: "TriLayer Sweatshirt (300 GSM)", price: 1249 },
-    { name: "TriLayer Hoodie (300 GSM)", price: 1349 },
-    { name: "Oversized Hoodie (400 GSM)", price: 1649 },
-    { name: "TriLayer Comfort Joggers (260 GSM)", price: 1299 },
-    { name: "Baggy Sweatpants (260 GSM)", price: 1299 }
+    {
+      name: "Regular Fit T-Shirt (180 GSM)",
+      price: 899,
+      colors: ["Black", "White", "Navy Blue", "Charcoal Melange", "Grey Melange", "Royal Blue", "Sky Blue", "Olive Green", "Bottle Green", "Mustard Yellow", "Golden Yellow", "Maroon", "Red", "Orange", "Baby Pink", "Lavender", "Beige"],
+      sizes: ["XS", "S", "M", "L", "XL", "XXL", "3XL"]
+    },
+    {
+      name: "Oversized T-Shirt (240 GSM)",
+      price: 949,
+      colors: ["Black", "White", "Navy Blue", "Olive Green", "Lavender", "Beige", "Off White", "Maroon", "Mustard Yellow", "Sage Green", "Coffee Brown", "Dusty Pink", "Charcoal Grey", "Royal Blue"],
+      sizes: ["XS", "S", "M", "L", "XL", "XXL"]
+    },
+    {
+      name: "TriLayer Sweatshirt (300 GSM)",
+      price: 1249,
+      colors: ["Black", "White", "Navy Blue", "Grey Melange", "Olive Green", "Maroon", "Lavender", "Beige", "Mustard Yellow"],
+      sizes: ["S", "M", "L", "XL", "XXL"]
+    },
+    {
+      name: "TriLayer Hoodie (300 GSM)",
+      price: 1349,
+      colors: ["Black", "White", "Navy Blue", "Grey Melange", "Olive Green", "Maroon", "Lavender", "Beige", "Royal Blue"],
+      sizes: ["S", "M", "L", "XL", "XXL"]
+    },
+    {
+      name: "Oversized Hoodie (400 GSM)",
+      price: 1649,
+      colors: ["Black", "White", "Navy Blue", "Olive Green", "Beige", "Lavender", "Maroon", "Charcoal Grey"],
+      sizes: ["S", "M", "L", "XL", "XXL"]
+    },
+    {
+      name: "TriLayer Comfort Joggers (260 GSM)",
+      price: 1299,
+      colors: ["Black", "Navy Blue", "Grey Melange", "Olive Green", "Charcoal Grey"],
+      sizes: ["S", "M", "L", "XL", "XXL"]
+    },
+    {
+      name: "Baggy Sweatpants (260 GSM)",
+      price: 1299,
+      colors: ["Black", "Navy Blue", "Grey Melange", "Olive Green", "Beige"],
+      sizes: ["S", "M", "L", "XL", "XXL"]
+    }
   ];
 
   function loadCart() {
@@ -70,18 +105,8 @@
           ${ITEMS.map((it, idx) => `<option value="${idx}">${it.name} — ₹${it.price}</option>`).join("")}
         </select>
         <div class="ur-row">
-          <select id="ur-sel-color" class="ur-panel-input">
-            <option>Black</option><option>White</option><option>Navy Blue</option>
-            <option>Olive Green</option><option>Lavender</option><option>Beige</option>
-            <option>Off White</option><option>Maroon</option><option>Mustard Yellow</option>
-            <option>Sage Green</option><option>Coffee Brown</option><option>Dusty Pink</option>
-            <option>Charcoal Grey</option><option>Charcoal Melange</option><option>Grey Melange</option>
-            <option>Royal Blue</option><option>Sky Blue</option><option>Bottle Green</option>
-            <option>Golden Yellow</option><option>Red</option><option>Orange</option><option>Baby Pink</option>
-          </select>
-          <select id="ur-sel-size" class="ur-panel-input">
-            <option>S</option><option>M</option><option selected>L</option><option>XL</option><option>XXL</option>
-          </select>
+          <select id="ur-sel-color" class="ur-panel-input"></select>
+          <select id="ur-sel-size" class="ur-panel-input"></select>
           <input type="number" id="ur-sel-qty" class="ur-panel-input" value="1" min="1" max="500" placeholder="Qty (N)">
         </div>
         <button type="button" id="ur-add-btn" style="width:100%;margin-top:10px;padding:10px;border-radius:8px;border:1px solid #d4af37;background:#292211;color:#f4df9a;font-weight:bold;cursor:pointer;">+ Add Piece(s) to Cart</button>
@@ -98,6 +123,19 @@
     </div>
   `;
   document.body.appendChild(modal);
+
+  function syncOptionsForGarment() {
+    const idx = parseInt(document.getElementById("ur-sel-item").value, 10) || 0;
+    const item = ITEMS[idx];
+    const colorSel = document.getElementById("ur-sel-color");
+    const sizeSel = document.getElementById("ur-sel-size");
+
+    colorSel.innerHTML = item.colors.map((c) => `<option value="${c}">${c}</option>`).join("");
+    sizeSel.innerHTML = item.sizes.map((s) => `<option value="${s}" ${s === "L" ? "selected" : ""}>${s}</option>`).join("");
+  }
+
+  document.getElementById("ur-sel-item").addEventListener("change", syncOptionsForGarment);
+  syncOptionsForGarment();
 
   function render() {
     const cart = loadCart();
@@ -147,7 +185,12 @@
     const size = document.getElementById("ur-sel-size").value;
     const qty = Math.max(1, parseInt(document.getElementById("ur-sel-qty").value, 10) || 1);
     const cart = loadCart();
-    cart.push({ name: item.name, price: item.price, color, size, qty });
+    const existing = cart.find((c) => c.name === item.name && c.color === color && c.size === size);
+    if (existing) {
+      existing.qty += qty;
+    } else {
+      cart.push({ name: item.name, price: item.price, color, size, qty });
+    }
     saveCart(cart);
     document.getElementById("ur-sel-qty").value = "1";
     render();
