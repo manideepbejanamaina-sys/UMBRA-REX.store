@@ -306,6 +306,35 @@
 
     loadGarmentImage();
   }
+  function upgradeCatalogueButtons() {
+    document.querySelectorAll("button, a").forEach(function (el) {
+      var txt = (el.textContent || "").trim().toUpperCase();
+      if (txt === "TRY VIRTUAL PREVIEW" || txt === "VIRTUAL STUDIO" || txt === "OPEN VIRTUAL STUDIO") {
+        el.textContent = txt.includes("OPEN") ? "OPEN REALISTIC STUDIO" : "TRY REALISTIC STUDIO";
+        if (el.tagName === "A") el.setAttribute("href", "#realistic-studio");
+        el.addEventListener("click", function (e) {
+          e.preventDefault();
+          var card = el.closest(".product-card, article, .card, div");
+          var cardText = card ? (card.textContent || "").toLowerCase() : "";
+          var sel = document.getElementById("ur-rs-garment");
+          if (sel) {
+            if (cardText.includes("regular fit")) sel.value = "1";
+            else if (cardText.includes("400 gsm")) sel.value = "2";
+            else if (cardText.includes("trilayer hoodie")) sel.value = "3";
+            else if (cardText.includes("sweatshirt")) sel.value = "4";
+            else if (cardText.includes("joggers")) sel.value = "5";
+            else if (cardText.includes("baggy")) sel.value = "6";
+            else sel.value = "0";
+            sel.dispatchEvent(new Event("change"));
+          }
+          var target = document.getElementById("realistic-studio");
+          if (target) target.scrollIntoView({ behavior: "smooth" });
+        });
+      }
+    });
+  }
+  setTimeout(upgradeCatalogueButtons, 400);
+  setTimeout(upgradeCatalogueButtons, 1500);
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", mountInlineStudio);
