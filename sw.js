@@ -1,4 +1,4 @@
-const CACHE_NAME = 'umbra-rex-pwa-v30';
+const CACHE_NAME = 'umbra-rex-pwa-v31';
 const APP_SHELL = [
   './',
   './index.html',
@@ -10,6 +10,7 @@ const APP_SHELL = [
   './js/cart-drawer.js',
   './js/ai-assistant.js',
   './js/royal-bg.js'
+  `js/realistic-studio.js`
 ];
 
 self.addEventListener('install', (event) => {
