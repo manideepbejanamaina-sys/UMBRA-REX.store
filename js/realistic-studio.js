@@ -158,5 +158,179 @@
     function loadGarmentImage() {
       baseImg = new Image();
       baseImg.crossOrigin = "anonymous";
-
+baseImg.onload = renderCanvas;
+baseImg.onerror = renderCanvas;
+baseImg.src = currentGarment.img;
+}
+function renderCanvas() {
+const W = canvas.width, H = canvas.height;
+ctx.clearRect(0, 0, W, H);
+const bg = ctx.createRadialGradient(W * 0.5, H * 0.42, 40, W * 0.5, H * 0.5, W * 0.72);
+bg.addColorStop(0, "#1f212b");
+bg.addColorStop(1, "#090a0e");
+ctx.fillStyle = bg;
+ctx.fillRect(0, 0, W, H);
+const off = document.createElement("canvas");
+off.width = W;
+off.height = H;
+const oCtx = off.getContext("2d");
+if (baseImg && baseImg.complete && baseImg.naturalWidth > 0) {
+const ratio = Math.min((W * 0.86) / baseImg.naturalWidth, (H * 0.88) / baseImg.naturalHeight);
+const dw = baseImg.naturalWidth * ratio;
+const dh = baseImg.naturalHeight * ratio;
+const dx = (W - dw) / 2;
+const dy = (H - dh) / 2;
+oCtx.drawImage(baseImg, dx, dy, dw, dh);
+oCtx.globalCompositeOperation = "source-atop";
+oCtx.fillStyle = currentColor.hex;
+oCtx.globalAlpha = currentColor.name === "Black" ? 0.55 : 0.78;
+oCtx.fillRect(dx, dy, dw, dh);
+oCtx.globalCompositeOperation = "multiply";
+oCtx.globalAlpha = 0.88;
+oCtx.drawImage(baseImg, dx, dy, dw, dh);
+} else {
+oCtx.fillStyle = currentColor.hex;
+oCtx.beginPath();
+oCtx.roundRect(W * 0.22, H * 0.14, W * 0.56, H * 0.72, 34);
+oCtx.fill();
+}
+const pat = oCtx.createPattern(weaveCanvas, "repeat");
+if (pat) {
+oCtx.globalCompositeOperation = "source-atop";
+oCtx.globalAlpha = 0.9;
+oCtx.fillStyle = pat;
+oCtx.fillRect(0, 0, W, H);
+}
+const shade = oCtx.createLinearGradient(W * 0.18, H * 0.15, W * 0.82, H * 0.85);
+shade.addColorStop(0, "rgba(255,255,255,0.10)");
+shade.addColorStop(0.5, "rgba(255,255,255,0.0)");
+shade.addColorStop(1, "rgba(0,0,0,0.28)");
+oCtx.globalCompositeOperation = "source-atop";
+oCtx.globalAlpha = 1;
+oCtx.fillStyle = shade;
+oCtx.fillRect(0, 0, W, H);
+ctx.save();
+ctx.shadowColor = "rgba(0,0,0,0.65)";
+ctx.shadowBlur = 26;
+ctx.shadowOffsetY = 14;
+ctx.drawImage(off, 0, 0);
+ctx.restore();
+const z = currentGarment.zone;
+const cx = W * (z.x + z.w / 2) + artOffset.x;
+const cy = H * (z.y + z.h / 2) + artOffset.y;
+const maxW = W * z.w * artScale;
+const maxH = H * z.h * artScale;
+if (artImg && artImg.complete && artImg.naturalWidth > 0) {
+const ar = Math.min(maxW / artImg.naturalWidth, maxH / artImg.naturalHeight);
+const aw = artImg.naturalWidth * ar;
+const ah = artImg.naturalHeight * ar;
+const finish = document.getElementById("ur-rs-finish").value;
+ctx.save();
+ctx.translate(cx, cy);
+ctx.rotate((artRot * Math.PI) / 180);
+if (currentColor.light && finish === "dtg") {
+ctx.globalCompositeOperation = "multiply";
+ctx.globalAlpha = 0.92;
+} else if (finish === "dtg") {
+ctx.globalAlpha = 0.88;
+} else {
+ctx.globalAlpha = 0.96;
+}
+ctx.drawImage(artImg, -aw / 2, -ah / 2, aw, ah);
+if (pat) {
+ctx.globalCompositeOperation = "overlay";
+ctx.globalAlpha = 0.45;
+ctx.fillStyle = pat;
+ctx.fillRect(-aw / 2, -ah / 2, aw, ah);
+}
+ctx.restore();
+} else {
+ctx.save();
+ctx.strokeStyle = "rgba(244, 223, 154, 0.55)";
+ctx.setLineDash([6, 4]);
+ctx.lineWidth = 1.4;
+ctx.strokeRect(W * z.x, H * z.y, W * z.w, H * z.h);
+ctx.fillStyle = "rgba(244, 223, 154, 0.85)";
+ctx.font = "12px Arial";
+ctx.textAlign = "center";
+ctx.fillText("UPLOAD ARTWORK TO PREVIEW", W * (z.x + z.w / 2), H * (z.y + z.h / 2));
+ctx.restore();
+}
+}
+canvas.addEventListener("mousedown", (e) => {
+if (!artImg) return;
+dragging = true;
+canvas.style.cursor = "grabbing";
+dragStart = { x: e.clientX - artOffset.x, y: e.clientY - artOffset.y };
+});
+window.addEventListener("mousemove", (e) => {
+if (!dragging) return;
+artOffset.x = e.clientX - dragStart.x;
+artOffset.y = e.clientY - dragStart.y;
+renderCanvas();
+});
+window.addEventListener("mouseup", () => {
+dragging = false;
+canvas.style.cursor = "grab";
+});
+document.getElementById("ur-rs-garment").addEventListener("change", (e) => {
+currentGarment = GARMENTS[parseInt(e.target.value, 10) || 0];
+artOffset = { x: 0, y: 0 };
+loadGarmentImage();
+});
+document.getElementById("ur-rs-upload").addEventListener("change", (e) => {
+const f = e.target.files[0];
+if (!f) return;
+const reader = new FileReader();
+reader.onload = (ev) => {
+artImg = new Image();
+artImg.onload = () => { artOffset = { x: 0, y: 0 }; renderCanvas(); };
+artImg.src = ev.target.result;
+};
+reader.readAsDataURL(f);
+});
+document.getElementById("ur-rs-scale").addEventListener("input", (e) => {
+artScale = parseInt(e.target.value, 10) / 100;
+document.getElementById("ur-rs-scaleval").textContent = e.target.value + "%";
+renderCanvas();
+});
+document.getElementById("ur-rs-rot").addEventListener("input", (e) => {
+artRot = parseInt(e.target.value, 10);
+document.getElementById("ur-rs-rotval").textContent = e.target.value + "°";
+renderCanvas();
+});
+document.getElementById("ur-rs-finish").addEventListener("change", renderCanvas);
+document.getElementById("ur-rs-download").addEventListener("click", () => {
+const link = document.createElement("a");
+link.download = "UMBRA-REX-" + currentGarment.id + "-" + currentColor.name.replace(/\s+/g, "-") + ".png";
+link.href = canvas.toDataURL("image/png");
+link.click();
+});
+document.getElementById("ur-rs-close").addEventListener("click", () => { modal.style.display = "none"; });
+modal.addEventListener("click", (e) => { if (e.target === modal) modal.style.display = "none"; });
+const inlineBtn = document.getElementById("ur-rs-inline-btn");
+if (inlineBtn) {
+inlineBtn.addEventListener("click", () => {
+modal.style.display = "flex";
+loadGarmentImage();
+});
+}
+document.addEventListener("click", (e) => {
+const btn = e.target.closest("button, a");
+if (!btn) return;
+const txt = (btn.textContent || "").trim().toUpperCase();
+if (txt === "OPEN VIRTUAL STUDIO" || txt === "REALISTIC STUDIO") {
+e.preventDefault();
+modal.style.display = "flex";
+loadGarmentImage();
+}
+});
+loadGarmentImage();
+}
+if (document.readyState === "loading") {
+document.addEventListener("DOMContentLoaded", buildRealisticModal);
+} else {
+buildRealisticModal();
+}
+})();
 
