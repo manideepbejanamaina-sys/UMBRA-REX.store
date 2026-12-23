@@ -72,6 +72,12 @@
         <div class="ur-row">
           <select id="ur-sel-color" class="ur-panel-input">
             <option>Black</option><option>White</option><option>Navy Blue</option>
+            <option>Olive Green</option><option>Lavender</option><option>Beige</option>
+            <option>Off White</option><option>Maroon</option><option>Mustard Yellow</option>
+            <option>Sage Green</option><option>Coffee Brown</option><option>Dusty Pink</option>
+            <option>Charcoal Grey</option><option>Charcoal Melange</option><option>Grey Melange</option>
+            <option>Royal Blue</option><option>Sky Blue</option><option>Bottle Green</option>
+            <option>Golden Yellow</option><option>Red</option><option>Orange</option><option>Baby Pink</option>
           </select>
           <select id="ur-sel-size" class="ur-panel-input">
             <option>S</option><option>M</option><option selected>L</option><option>XL</option><option>XXL</option>
