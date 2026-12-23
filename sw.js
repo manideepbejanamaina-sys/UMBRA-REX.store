@@ -1,4 +1,4 @@
-const CACHE_NAME = 'umbra-rex-pwa-v34';
+const CACHE_NAME = 'umbra-rex-pwa-v36';
 const APP_SHELL = [
   './',
   './index.html',
