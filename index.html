@@ -51,7 +51,7 @@
 
       <nav class="desktop-nav" aria-label="Primary navigation">
         <button type="button" class="nav-link is-active" data-route="home">Home</button>
-        <button type="button" class="nav-link" data-route="home" data-section="virtual-studio">Virtual Studio</button>
+        <button type="button" class="nav-link" data-route="home" data-section="realistic-studio">realistic-studio</button>
         <button type="button" class="nav-link" data-route="home" data-section="catalogue">Catalogue</button>
         <button type="button" class="nav-link" data-route="home" data-section="guidelines">Guidelines</button>
         <a href="https://script.google.com/macros/s/AKfycbyFYpuZzqwFIaBjktdIIWOEOAoDDhjZ_qrno2EWaOdCE8tTV3iqgSFnFM0ootktIH16/exec?page=track" target="_blank" rel="noopener" class="nav-link" style="text-decoration:none;">Track Your Order</a>
@@ -141,126 +141,10 @@
 
       <hr class="royal-divider" />
 
-      <!-- INTERACTIVE VIRTUAL GARMENT PREVIEWER -->
-      <section id="virtual-studio" class="section">
-        <div class="container">
-          <div class="section-header">
-            <p class="section-kicker">Interactive Virtual Experience</p>
-            <h2 class="section-title">Virtual Garment Preview Studio</h2>
-            <p class="section-subtitle">
-              Visualise your authorised artwork and royal monogram on UMBRA REX silhouettes across smartphones, tablets, and desktops before submitting your order.
-            </p>
-          </div>
-
-          <div class="studio-shell">
-            <div class="studio-viewport">
-              <div class="studio-toolbar">
-                <div id="studio-garment-buttons" class="segmented" role="group" aria-label="Garment silhouette"></div>
-                <div class="segmented" role="group" aria-label="Garment view">
-                  <button type="button" class="is-active" data-studio-view="front">Front</button>
-                  <button type="button" data-studio-view="back">Back</button>
-                </div>
-              </div>
-              <div id="studio-canvas-wrap" class="studio-canvas-wrap">
-                <canvas id="studio-canvas" width="520" height="580" aria-label="Interactive virtual garment preview canvas"></canvas>
-              </div>
-              <div style="text-align:center;">
-                <span id="studio-spec-pill" class="studio-spec-pill">Oversized Tee · Obsidian Black · Front · Center</span>
-              </div>
-              <p style="margin:10px 0 0;font-size:0.8rem;color:var(--ink-muted);text-align:center;">
-                Tip: Drag directly on the garment or use Placement Presets below. Preview is a visual guide; final mockup is confirmed by UMBRA REX.
-              </p>
-            </div>
-
-            <div class="royal-card studio-controls">
-              <div class="control-group">
-                <div class="control-label">
-                  <span>Garment Colour</span>
-                  <span id="studio-swatch-name" style="color:var(--ink-primary);font-weight:500;">Obsidian Black</span>
-                </div>
-                <div id="studio-swatches" class="swatch-row"></div>
-              </div>
-
-              <div class="control-group">
-                <label class="control-label" for="studio-file-input">Upload Authorised Artwork</label>
-                <label style="display:flex;align-items:flex-start;gap:10px;font-size:0.85rem;color:var(--ink-secondary);cursor:pointer;">
-                  <input id="studio-rights-check" type="checkbox" style="margin-top:3px;" />
-                  <span>I confirm this artwork is my original creation or I hold valid permission/licence to use it (no unauthorised logos, celebrities, or anime/movie characters).</span>
-                </label>
-                <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-                  <input id="studio-file-input" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="input" disabled style="flex:1;min-width:0;max-width:100%;" />
-                  <button id="studio-clear-art" type="button" class="btn btn-ghost btn-sm">Clear Art</button>
-                </div>
-              </div>
-
-              <div class="range-grid">
-                <div class="control-group">
-                  <label class="control-label" for="studio-scale">Scale</label>
-                  <input id="studio-scale" type="range" min="0.4" max="1.6" step="0.05" value="1" />
-                </div>
-                <div class="control-group">
-                  <label class="control-label" for="studio-rotate">Rotation</label>
-                  <input id="studio-rotate" type="range" min="-45" max="45" step="1" value="0" />
-                </div>
-              </div>
-
-              <div class="control-group">
-                <label class="control-label" for="studio-opacity">Opacity</label>
-                <input id="studio-opacity" type="range" min="0.3" max="1" step="0.05" value="1" />
-              </div>
-
-              <div class="control-group">
-                <label class="control-label">Quick Placement Presets</label>
-                <div class="segmented" id="studio-presets" role="group" aria-label="Print placement presets" style="flex-wrap:wrap;">
-                  <button type="button" class="is-active" data-preset="center">Center Chest</button>
-                  <button type="button" data-preset="crest">Left Crest</button>
-                  <button type="button" data-preset="statement">Full Statement</button>
-                </div>
-              </div>
-
-              <div class="field-grid cols-3">
-                <div class="field">
-                  <label for="studio-text">Custom Monogram / Text</label>
-                  <input id="studio-text" class="input" maxlength="28" placeholder="e.g., REX MMXXVI" />
-                </div>
-                <div class="field">
-                  <label for="studio-text-color">Text Ink</label>
-                  <select id="studio-text-color" class="select">
-                    <option value="#D4AF37">Royal Gold</option>
-                    <option value="#F6F3EB">Royal Ivory</option>
-                    <option value="#0B0B0F">Obsidian Ink</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="studio-text-font">Typography</label>
-                  <select id="studio-text-font" class="select">
-                    <option value="serif">Royal Serif</option>
-                    <option value="sans">Modern Street Sans</option>
-                  </select>
-                </div>
-              </div>
-
-              <div style="display:flex;flex-wrap:wrap;gap:16px;">
-                <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;color:var(--ink-secondary);cursor:pointer;">
-                  <input id="studio-guide-toggle" type="checkbox" checked />
-                  Show Print Zone Guide
-                </label>
-                <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;color:var(--ink-secondary);cursor:pointer;">
-                  <input id="studio-tilt-toggle" type="checkbox" checked />
-                  3D Virtual Perspective Tilt
-                </label>
-              </div>
-
-              <div style="display:flex;flex-wrap:wrap;gap:10px;padding-top:6px;">
-                <button id="studio-download" type="button" class="btn btn-outline">Download Preview PNG</button>
-                <button id="studio-copy-spec" type="button" class="btn btn-ghost">Copy Design Summary</button>
-                <button id="studio-reset" type="button" class="btn btn-ghost">Reset</button>
-                <a data-shop-now href="#" class="btn btn-royal">Order via SHOP NOW</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+    <!-- PHOTO-REALISTIC GARMENT STUDIO -->
+<section id="realistic-studio" class="section" style="padding:48px 16px;">
+  <div id="ur-realistic-inline-mount" style="max-width:1040px;margin:0 auto;"></div>
+</section>
 
       <hr class="royal-divider" />
 
