@@ -3,25 +3,39 @@
 
   const style = document.createElement("style");
   style.textContent = `
+    html, body {
+      background: #070709 !important;
+    }
+    main, section, .hero, .catalogue-section, .studio-section {
+      background: transparent !important;
+      position: relative;
+      z-index: 1;
+    }
+    header, footer {
+      background: rgba(12, 12, 17, 0.86) !important;
+      backdrop-filter: blur(10px);
+      position: relative;
+      z-index: 2;
+    }
+    .product-card, .card, .panel, .feature-card {
+      background: rgba(18, 18, 25, 0.84) !important;
+      backdrop-filter: blur(8px);
+    }
     #ur-royal-aurora {
       position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
       background:
-        radial-gradient(circle at 18% 22%, rgba(212, 175, 55, 0.14), transparent 44%),
-        radial-gradient(circle at 82% 76%, rgba(244, 223, 154, 0.11), transparent 46%),
-        radial-gradient(circle at 50% 50%, rgba(160, 120, 24, 0.06), transparent 65%);
-      animation: urAuroraShift 16s ease-in-out infinite alternate;
+        radial-gradient(circle at 18% 22%, rgba(212, 175, 55, 0.24), transparent 46%),
+        radial-gradient(circle at 82% 76%, rgba(244, 223, 154, 0.18), transparent 48%),
+        radial-gradient(circle at 50% 45%, rgba(180, 134, 28, 0.12), transparent 65%);
+      animation: urAuroraShift 12s ease-in-out infinite alternate;
     }
     @keyframes urAuroraShift {
       0%   { transform: scale(1) translate3d(0, 0, 0); opacity: 0.85; }
-      50%  { transform: scale(1.06) translate3d(-1.5%, 1.5%, 0); opacity: 1; }
-      100% { transform: scale(1.02) translate3d(1.5%, -1%, 0); opacity: 0.9; }
+      50%  { transform: scale(1.08) translate3d(-2%, 2%, 0); opacity: 1; }
+      100% { transform: scale(1.03) translate3d(2%, -1.5%, 0); opacity: 0.9; }
     }
     #ur-royal-canvas {
       position: fixed; inset: 0; z-index: 0; pointer-events: none;
-    }
-    header, main, section, footer, .hero, .card {
-      position: relative;
-      z-index: 1;
     }
   `;
   document.head.appendChild(style);
@@ -41,14 +55,14 @@
   function resize() {
     w = canvas.width = window.innerWidth;
     h = canvas.height = window.innerHeight;
-    const count = Math.min(75, Math.floor((w * h) / 18000));
+    const count = Math.min(85, Math.floor((w * h) / 14000));
     particles = Array.from({ length: count }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      vx: (Math.random() - 0.5) * 0.42,
-      vy: (Math.random() - 0.5) * 0.42 - 0.12,
-      r: Math.random() * 1.9 + 0.7,
-      alpha: Math.random() * 0.65 + 0.25
+      vx: (Math.random() - 0.5) * 0.5,
+      vy: (Math.random() - 0.5) * 0.5 - 0.15,
+      r: Math.random() * 2.2 + 0.9,
+      alpha: Math.random() * 0.75 + 0.3
     }));
   }
 
@@ -70,13 +84,12 @@
       if (p.y < 0) p.y = h;
       if (p.y > h) p.y = 0;
 
-      // Subtle mouse attraction glow
       const dxm = mouse.x - p.x;
       const dym = mouse.y - p.y;
       const distM = Math.hypot(dxm, dym);
-      if (distM < 150) {
-        p.x -= dxm * 0.008;
-        p.y -= dym * 0.008;
+      if (distM < 160) {
+        p.x -= dxm * 0.01;
+        p.y -= dym * 0.01;
       }
 
       ctx.beginPath();
@@ -87,12 +100,12 @@
       for (let j = i + 1; j < particles.length; j++) {
         const p2 = particles[j];
         const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-        if (dist < 115) {
+        if (dist < 130) {
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(p2.x, p2.y);
-          ctx.strokeStyle = `rgba(212, 175, 55, ${(1 - dist / 115) * 0.22})`;
-          ctx.lineWidth = 0.7;
+          ctx.strokeStyle = `rgba(212, 175, 55, ${(1 - dist / 130) * 0.32})`;
+          ctx.lineWidth = 0.85;
           ctx.stroke();
         }
       }
@@ -101,3 +114,4 @@
   }
   draw();
 })();
+
