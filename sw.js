@@ -1,57 +1,42 @@
-/* UMBRA REX Progressive Web App Service Worker */
-const CACHE_NAME = 'umbra-rex-pwa-v27';
+const CACHE_NAME = 'umbra-rex-pwa-v30';
 const APP_SHELL = [
   './',
   './index.html',
   './policies.html',
-  './js/royal-bg.js',
-  './manifest.webmanifest',
-  './styles/royal.css',
+  './royal.css',
+  './manifest.json',
   './js/config.js',
-  './js/security.js',
-  './js/store.js',
-  './js/virtual-studio.js',
-  './js/tracker.js',
-  './js/admin.js',
   './js/app.js',
-  './icons/crown-crest.svg',
-  './icons/icon-192.png',
-  './icons/icon-512.png'
+  './js/cart-drawer.js',
+  './js/ai-assistant.js',
+  './js/royal-bg.js'
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).catch(() => undefined)
-  );
   self.skipWaiting();
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).catch(() => {})
+  );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
+    ).then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
-  const url = new URL(event.request.url);
-  if (url.origin !== self.location.origin) return;
-
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const networkFetch = fetch(event.request)
-        .then((response) => {
-          if (response && response.status === 200) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-          }
-          return response;
-        })
-        .catch(() => cached);
-      return cached || networkFetch;
-    })
+    fetch(event.request)
+      .then((res) => {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
+        return res;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
+
