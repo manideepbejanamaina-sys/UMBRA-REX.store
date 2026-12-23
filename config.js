@@ -40,7 +40,7 @@ export const DEFAULT_CATALOGUE = [
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colours: ['Black', 'White', 'Navy Blue', 'Olive Green', 'Lavender', 'Beige', 'Off White', 'Maroon', 'Mustard Yellow', 'Sage Green', 'Coffee Brown', 'Dusty Pink', 'Charcoal Grey', 'Royal Blue'],
     priceLabel: '₹949 (Free Shipping)',
-    notes: '240 GSM 100% heavy combed cotton. Preview your custom artwork in the Virtual Studio before ordering via SHOP NOW.'
+    notes: '240 GSM 100% heavy combed cotton. Preview your custom artwork in the Realistic Studio before ordering via SHOP NOW.'
   },
   {
     id: 'classic-tee',
