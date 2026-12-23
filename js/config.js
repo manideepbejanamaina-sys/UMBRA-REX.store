@@ -33,7 +33,7 @@ export const PAYMENT_STATUSES = [
  * Owner can update exact prices, colours, sizes, and descriptions in the Owner Dashboard
  * or directly here once verified against the existing Netlify catalogue.
  */
-   export const DEFAULT_CATALOGUE = [
+  export const DEFAULT_CATALOGUE = [
   {
     id: 'oversized-tee',
     category: 'Custom Streetwear • 240 GSM',
@@ -41,7 +41,7 @@ export const PAYMENT_STATUSES = [
     image: './js/oversized-tee.jpg.jpg',
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colours: ['Black', 'White', 'Navy Blue'],
-    priceLabel: '₹799 (Free Shipping)',
+    priceLabel: '₹949 (Free Shipping)',
     notes: '240 GSM 100% heavy combed cotton. Preview your custom artwork in the Virtual Studio before ordering via SHOP NOW.'
   },
   {
@@ -51,7 +51,7 @@ export const PAYMENT_STATUSES = [
     image: './js/classic-tee.jpg.jpg',
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colours: ['Black', 'White', 'Navy Blue'],
-    priceLabel: '₹649 (Free Shipping)',
+    priceLabel: '₹899 (Free Shipping)',
     notes: '180 GSM 100% breathable cotton. Available in vibrant DTF or ultra-soft DTG printing.'
   },
   {
@@ -81,7 +81,7 @@ export const PAYMENT_STATUSES = [
     image: './js/sweatshirt.jpg.jpg',
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colours: ['Black', 'White', 'Navy Blue'],
-    priceLabel: '₹1,149 (Free Shipping)',
+    priceLabel: '₹1,249 (Free Shipping)',
     notes: '300 GSM TriLayer cotton fleece crewneck. Instant AI artwork verification before order.'
   },
   {
@@ -91,7 +91,7 @@ export const PAYMENT_STATUSES = [
     image: './js/joggers.jpg.jpg',
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colours: ['Black', 'White', 'Navy Blue'],
-    priceLabel: '₹999 (Free Shipping)',
+    priceLabel: '₹1,299 (Free Shipping)',
     notes: '260 GSM cotton joggers with custom Left Thigh / Pocket or Right Leg artwork placement.'
   },
   {
@@ -101,7 +101,7 @@ export const PAYMENT_STATUSES = [
     image: './js/baggy-pants.jpg.jpg',
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colours: ['Black', 'White', 'Navy Blue'],
-    priceLabel: '₹1,099 (Free Shipping)',
+    priceLabel: '₹1,299 (Free Shipping)',
     notes: '260 GSM relaxed loose-fit baggy sweatpants with custom thigh/leg graphic printing.'
   } 
 ];
