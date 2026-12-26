@@ -93,6 +93,16 @@
               '<select id="ur-rs-finish" style="width:100%;padding:10px;border-radius:8px;border:1px solid #3a3a48;background:#1b1c24;color:#fff;font-size:13px;">' +
                 '<option value="dtf" selected>DTF Matte Press (Rich Vibrant Ink + Fabric Grain)</option>' +
                 '<option value="dtg">DTG Vintage Wash (Soft Ink Absorbed Into Cotton)</option>' +
+                         '<div>' +
+              '<label style="font-size:12px;color:#e5c76b;font-weight:bold;display:block;margin-bottom:4px;">UMBRA REX Brand Logo Strip Position</label>' +
+              '<select id="ur-rs-brandpos" style="width:100%;padding:10px;border-radius:8px;border:1px solid #3a3a48;background:#1b1c24;color:#fff;font-size:13px;">' +
+                '<option value="lc" selected>Left Chest Crest (+₹70)</option>' +
+                '<option value="nk">Back Neck Collar Strip (+₹70)</option>' +
+                '<option value="sl">Right Sleeve Strip (+₹70)</option>' +
+                '<option value="leg">Thigh / Leg Strip — Joggers &amp; Pants (+₹70)</option>' +
+                '<option value="none">No Brand Strip (Included)</option>' +
+              '</select>' +
+            '</div>' +
               '</select>' +
             '</div>' +
             '<div style="display:flex;gap:10px;margin-top:8px;">' +
@@ -112,6 +122,7 @@
     brandStripImg.crossOrigin = "anonymous";
     brandStripImg.src = "./js/umbra-logo-strip.png";
     brandStripImg.onload = function () { if (typeof renderCanvas === "function") renderCanvas(); };
+
     let artOffset = { x: 0, y: 0 };
     let artScale = 1.0;
     let artRot = 0;
@@ -144,6 +155,34 @@
 
     function renderCanvas() {
       const W = canvas.width, H = canvas.height;
+            var brandPosEl = document.getElementById("ur-rs-brandpos");
+      var brandPos = brandPosEl ? brandPosEl.value : "lc";
+      if (brandPos !== "none") {
+        var coords = {
+          lc:  { x: W * 0.53, y: H * 0.30, w: 56, h: 18 },
+          nk:  { x: W * 0.45, y: H * 0.21, w: 52, h: 16 },
+          sl:  { x: W * 0.24, y: H * 0.35, w: 46, h: 15 },
+          leg: { x: W * 0.54, y: H * 0.42, w: 52, h: 17 }
+        }[brandPos] || { x: W * 0.53, y: H * 0.30, w: 56, h: 18 };
+
+        ctx.save();
+        if (brandStripImg && brandStripImg.complete && brandStripImg.naturalWidth > 0) {
+          ctx.globalAlpha = 0.94;
+          ctx.drawImage(brandStripImg, coords.x, coords.y, coords.w, coords.h);
+        } else {
+          ctx.fillStyle = "rgba(15, 16, 22, 0.88)";
+          ctx.strokeStyle = "#d4af37";
+          ctx.lineWidth = 1;
+          ctx.fillRect(coords.x, coords.y, coords.w, coords.h);
+          ctx.strokeRect(coords.x, coords.y, coords.w, coords.h);
+          ctx.fillStyle = "#f4df9a";
+          ctx.font = "bold 7.5px Arial";
+          ctx.textAlign = "center";
+          ctx.fillText("UMBRA REX", coords.x + coords.w / 2, coords.y + 11);
+        }
+        ctx.restore();
+      }
+
       ctx.clearRect(0, 0, W, H);
 
       const bg = ctx.createRadialGradient(W * 0.5, H * 0.42, 40, W * 0.5, H * 0.5, W * 0.72);
@@ -305,7 +344,7 @@
     });
 
     document.getElementById("ur-rs-finish").addEventListener("change", renderCanvas);
-
+    document.getElementById("ur-rs-brandpos").addEventListener("change", renderCanvas);
     document.getElementById("ur-rs-download").addEventListener("click", function () {
       const link = document.createElement("a");
       link.download = "UMBRA-REX-" + currentGarment.id + "-" + currentColor.name.replace(/\s+/g, "-") + ".png";
