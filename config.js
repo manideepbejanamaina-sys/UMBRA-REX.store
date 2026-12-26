@@ -5,7 +5,7 @@
  */
 
 export const PUBLIC_GOOGLE_FORM_URL =
-  'https://docs.google.com/forms/d/e/1FAIpQLSd1z04AyjUc4bgEKWqOxpm19F2zW8-quRtXyNu7aIO-0E09gA/viewform';
+  'https://docs.google.com/forms/d/e/1FAIpQLSd1z04AyjUc4bgEKWqOxpm19F2zW8-quRtXyNu7aIO-0E09gA/viewform/exec';
 
 export const ORDER_STAGES = [
   'Order Received',
