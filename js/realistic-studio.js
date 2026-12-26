@@ -92,19 +92,19 @@
               '<label style="font-size:12px;color:#ccc;display:block;margin-bottom:4px;">Ink Realistic Finish</label>' +
               '<select id="ur-rs-finish" style="width:100%;padding:10px;border-radius:8px;border:1px solid #3a3a48;background:#1b1c24;color:#fff;font-size:13px;">' +
                 '<option value="dtf" selected>DTF Matte Press (Rich Vibrant Ink + Fabric Grain)</option>' +
-                '<option value="dtg">DTG Vintage Wash (Soft Ink Absorbed Into Cotton)</option>' +
-                         '<div>' +
-              '<label style="font-size:12px;color:#e5c76b;font-weight:bold;display:block;margin-bottom:4px;">UMBRA REX Brand Logo Strip Position</label>' +
-              '<select id="ur-rs-brandpos" style="width:100%;padding:10px;border-radius:8px;border:1px solid #3a3a48;background:#1b1c24;color:#fff;font-size:13px;">' +
-                '<option value="lc" selected>Left Chest Crest (+₹70)</option>' +
-                '<option value="nk">Back Neck Collar Strip (+₹70)</option>' +
-                '<option value="sl">Right Sleeve Strip (+₹70)</option>' +
-                '<option value="leg">Thigh / Leg Strip — Joggers &amp; Pants (+₹70)</option>' +
-                '<option value="none">No Brand Strip (Included)</option>' +
-              '</select>' +
-            '</div>' +
-              '</select>' +
-            '</div>' +
+                         '<option value="dtg">DTG Vintage Wash (Soft Ink Absorbed Into Cotton)</option>' +
+          '</select>' +
+        '</div>' +
+        '<div>' +
+          '<label style="font-size:12px;color:#e5c76b;font-weight:bold;display:block;margin-bottom:4px;">UMBRA REX Brand Logo Strip Position</label>' +
+          '<select id="ur-rs-brandpos" style="width:100%;padding:10px;border-radius:8px;border:1px solid #3a3a48;background:#1b1c24;color:#fff;font-size:13px;">' +
+            '<option value="lc" selected>Left Chest Crest (+₹70)</option>' +
+            '<option value="nk">Back Neck Collar Strip (+₹70)</option>' +
+            '<option value="sl">Right Sleeve Strip (+₹70)</option>' +
+            '<option value="leg">Thigh / Leg Strip — Joggers &amp; Pants (+₹70)</option>' +
+            '<option value="none">No Brand Strip (Included)</option>' +
+          '</select>' +
+        '</div>' +
             '<div style="display:flex;gap:10px;margin-top:8px;">' +
               '<button type="button" id="ur-rs-download" style="flex:1;padding:12px;border-radius:8px;border:1px solid #d4af37;background:#262011;color:#f4df9a;font-weight:bold;cursor:pointer;font-size:13px;">⬇ Download Realistic PNG</button>' +
               '<a href="' + ORDER_WEB_APP + '" target="_blank" rel="noopener" style="flex:1;padding:12px;border-radius:8px;background:#22c55e;color:#000;font-weight:bold;text-decoration:none;text-align:center;font-size:13px;">Order This Design -></a>' +
