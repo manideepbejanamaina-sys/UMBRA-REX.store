@@ -108,6 +108,10 @@
     let currentColor = COLORS[0];
     let baseImg = new Image();
     let artImg = null;
+    let brandStripImg = new Image();
+    brandStripImg.crossOrigin = "anonymous";
+    brandStripImg.src = "./js/umbra-logo-strip.png";
+    brandStripImg.onload = function () { if (typeof renderCanvas === "function") renderCanvas(); };
     let artOffset = { x: 0, y: 0 };
     let artScale = 1.0;
     let artRot = 0;
@@ -199,7 +203,12 @@
       ctx.shadowOffsetY = 14;
       ctx.drawImage(off, 0, 0);
       ctx.restore();
-
+      if (brandStripImg && brandStripImg.complete && brandStripImg.naturalWidth > 0) {
+  ctx.save();
+  ctx.globalAlpha = 0.92;
+  ctx.drawImage(brandStripImg, W * 0.45, H * 0.21, 52, 16);
+  ctx.restore();
+}
       const z = currentGarment.zone;
       const cx = W * (z.x + z.w / 2) + artOffset.x;
       const cy = H * (z.y + z.h / 2) + artOffset.y;
