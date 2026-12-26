@@ -145,25 +145,105 @@
       swatchBox.appendChild(b);
     });
 
-    function loadGarmentImage() {
-      baseImg = new Image();
-      baseImg.crossOrigin = "anonymous";
-      baseImg.onload = renderCanvas;
-      baseImg.onerror = renderCanvas;
-      baseImg.src = currentGarment.img;
+        function loadGarmentImage() {
+      renderCanvas();
+    }
+
+    function drawBlankGarmentSilhouette(oCtx, W, H, id) {
+      oCtx.fillStyle = currentColor.hex;
+      oCtx.beginPath();
+      if (id.includes("joggers") || id.includes("pants")) {
+        // Tailored Joggers / Baggy Sweatpants silhouette
+        oCtx.moveTo(W * 0.34, H * 0.14);
+        oCtx.lineTo(W * 0.66, H * 0.14);
+        oCtx.lineTo(W * 0.72, H * 0.86);
+        oCtx.lineTo(W * 0.54, H * 0.86);
+        oCtx.lineTo(W * 0.50, H * 0.44);
+        oCtx.lineTo(W * 0.46, H * 0.86);
+        oCtx.lineTo(W * 0.28, H * 0.86);
+        oCtx.closePath();
+        oCtx.fill();
+      } else {
+        // Realistic Drop-Shoulder Tee / Hoodie / Sweatshirt silhouette
+        oCtx.moveTo(W * 0.38, H * 0.14);
+        oCtx.quadraticCurveTo(W * 0.50, H * 0.21, W * 0.62, H * 0.14); // Neckline
+        oCtx.lineTo(W * 0.78, H * 0.21); // Right shoulder
+        oCtx.lineTo(W * 0.90, id.includes("hoodie") || id.includes("sweatshirt") ? H * 0.68 : H * 0.44); // Right sleeve
+        oCtx.lineTo(W * 0.77, id.includes("hoodie") || id.includes("sweatshirt") ? H * 0.70 : H * 0.47);
+        oCtx.lineTo(W * 0.73, H * 0.36); // Right armpit
+        oCtx.lineTo(W * 0.74, H * 0.86); // Right torso hem
+        oCtx.lineTo(W * 0.26, H * 0.86); // Bottom hem
+        oCtx.lineTo(W * 0.27, H * 0.36); // Left armpit
+        oCtx.lineTo(W * 0.23, id.includes("hoodie") || id.includes("sweatshirt") ? H * 0.70 : H * 0.47);
+        oCtx.lineTo(W * 0.10, id.includes("hoodie") || id.includes("sweatshirt") ? H * 0.68 : H * 0.44); // Left sleeve
+        oCtx.lineTo(W * 0.22, H * 0.21); // Left shoulder
+        oCtx.closePath();
+        oCtx.fill();
+
+        // Hood contour if Hoodie
+        if (id.includes("hoodie")) {
+          oCtx.beginPath();
+          oCtx.ellipse(W * 0.50, H * 0.13, W * 0.13, H * 0.06, 0, Math.PI, 0);
+          oCtx.fill();
+        }
+      }
     }
 
     function renderCanvas() {
       const W = canvas.width, H = canvas.height;
-            var brandPosEl = document.getElementById("ur-rs-brandpos");
+      ctx.clearRect(0, 0, W, H);
+
+      // Clean studio backdrop
+      const bg = ctx.createRadialGradient(W * 0.5, H * 0.45, 30, W * 0.5, H * 0.5, W * 0.72);
+      bg.addColorStop(0, "#1d1f29");
+      bg.addColorStop(1, "#090a0e");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      const off = document.createElement("canvas");
+      off.width = W;
+      off.height = H;
+      const oCtx = off.getContext("2d");
+
+      drawBlankGarmentSilhouette(oCtx, W, H, currentGarment.id);
+
+      // Cotton weave micro-texture
+      const pat = oCtx.createPattern(weaveCanvas, "repeat");
+      if (pat) {
+        oCtx.globalCompositeOperation = "source-atop";
+        oCtx.globalAlpha = 0.95;
+        oCtx.fillStyle = pat;
+        oCtx.fillRect(0, 0, W, H);
+      }
+
+      // Natural studio chest & drape fold shadows
+      const drape = oCtx.createLinearGradient(W * 0.20, H * 0.15, W * 0.80, H * 0.85);
+      drape.addColorStop(0, "rgba(255,255,255,0.12)");
+      drape.addColorStop(0.35, "rgba(255,255,255,0.03)");
+      drape.addColorStop(0.65, "rgba(0,0,0,0.12)");
+      drape.addColorStop(1, "rgba(0,0,0,0.32)");
+      oCtx.globalCompositeOperation = "source-atop";
+      oCtx.globalAlpha = 1;
+      oCtx.fillStyle = drape;
+      oCtx.fillRect(0, 0, W, H);
+
+      ctx.save();
+      ctx.shadowColor = "rgba(0,0,0,0.7)";
+      ctx.shadowBlur = 28;
+      ctx.shadowOffsetY = 14;
+      ctx.drawImage(off, 0, 0);
+      ctx.restore();
+
+      // Draw UMBRA REX Brand Strip at selected position
+      var brandPosEl = document.getElementById("ur-rs-brandpos");
       var brandPos = brandPosEl ? brandPosEl.value : "lc";
       if (brandPos !== "none") {
         var coords = {
-          lc:  { x: W * 0.53, y: H * 0.30, w: 56, h: 18 },
+          lc:  { x: W * 0.56, y: H * 0.28, w: 56, h: 18 },
           nk:  { x: W * 0.45, y: H * 0.21, w: 52, h: 16 },
-          sl:  { x: W * 0.24, y: H * 0.35, w: 46, h: 15 },
-          leg: { x: W * 0.54, y: H * 0.42, w: 52, h: 17 }
-        }[brandPos] || { x: W * 0.53, y: H * 0.30, w: 56, h: 18 };
+          sl:  { x: W * 0.16, y: H * 0.34, w: 46, h: 15 },
+          leg: { x: W * 0.56, y: H * 0.40, w: 52, h: 17 }
+        }[brandPos] || { x: W * 0.56, y: H * 0.28, w: 56, h: 18 };
 
         ctx.save();
         if (brandStripImg && brandStripImg.complete && brandStripImg.naturalWidth > 0) {
@@ -183,71 +263,7 @@
         ctx.restore();
       }
 
-      ctx.clearRect(0, 0, W, H);
-
-      const bg = ctx.createRadialGradient(W * 0.5, H * 0.42, 40, W * 0.5, H * 0.5, W * 0.72);
-      bg.addColorStop(0, "#1f212b");
-      bg.addColorStop(1, "#090a0e");
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, W, H);
-
-      const off = document.createElement("canvas");
-      off.width = W;
-      off.height = H;
-      const oCtx = off.getContext("2d");
-
-      if (baseImg && baseImg.complete && baseImg.naturalWidth > 0) {
-        const ratio = Math.min((W * 0.86) / baseImg.naturalWidth, (H * 0.88) / baseImg.naturalHeight);
-        const dw = baseImg.naturalWidth * ratio;
-        const dh = baseImg.naturalHeight * ratio;
-        const dx = (W - dw) / 2;
-        const dy = (H - dh) / 2;
-
-        oCtx.drawImage(baseImg, dx, dy, dw, dh);
-        oCtx.globalCompositeOperation = "source-atop";
-        oCtx.fillStyle = currentColor.hex;
-        oCtx.globalAlpha = currentColor.name === "Black" ? 0.55 : 0.78;
-        oCtx.fillRect(dx, dy, dw, dh);
-
-        oCtx.globalCompositeOperation = "multiply";
-        oCtx.globalAlpha = 0.88;
-        oCtx.drawImage(baseImg, dx, dy, dw, dh);
-      } else {
-        oCtx.fillStyle = currentColor.hex;
-        oCtx.beginPath();
-        oCtx.roundRect(W * 0.22, H * 0.14, W * 0.56, H * 0.72, 34);
-        oCtx.fill();
-      }
-
-      const pat = oCtx.createPattern(weaveCanvas, "repeat");
-      if (pat) {
-        oCtx.globalCompositeOperation = "source-atop";
-        oCtx.globalAlpha = 0.9;
-        oCtx.fillStyle = pat;
-        oCtx.fillRect(0, 0, W, H);
-      }
-
-      const shade = oCtx.createLinearGradient(W * 0.18, H * 0.15, W * 0.82, H * 0.85);
-      shade.addColorStop(0, "rgba(255,255,255,0.10)");
-      shade.addColorStop(0.5, "rgba(255,255,255,0.0)");
-      shade.addColorStop(1, "rgba(0,0,0,0.28)");
-      oCtx.globalCompositeOperation = "source-atop";
-      oCtx.globalAlpha = 1;
-      oCtx.fillStyle = shade;
-      oCtx.fillRect(0, 0, W, H);
-
-      ctx.save();
-      ctx.shadowColor = "rgba(0,0,0,0.65)";
-      ctx.shadowBlur = 26;
-      ctx.shadowOffsetY = 14;
-      ctx.drawImage(off, 0, 0);
-      ctx.restore();
-      if (brandStripImg && brandStripImg.complete && brandStripImg.naturalWidth > 0) {
-  ctx.save();
-  ctx.globalAlpha = 0.92;
-  ctx.drawImage(brandStripImg, W * 0.45, H * 0.21, 52, 16);
-  ctx.restore();
-}
+      // Draw customer artwork cleanly blended into fabric
       const z = currentGarment.zone;
       const cx = W * (z.x + z.w / 2) + artOffset.x;
       const cy = H * (z.y + z.h / 2) + artOffset.y;
@@ -263,24 +279,13 @@
         ctx.save();
         ctx.translate(cx, cy);
         ctx.rotate((artRot * Math.PI) / 180);
-
         if (currentColor.light && finish === "dtg") {
           ctx.globalCompositeOperation = "multiply";
           ctx.globalAlpha = 0.92;
-        } else if (finish === "dtg") {
-          ctx.globalAlpha = 0.88;
         } else {
-          ctx.globalAlpha = 0.96;
+          ctx.globalAlpha = finish === "dtg" ? 0.88 : 0.96;
         }
-
         ctx.drawImage(artImg, -aw / 2, -ah / 2, aw, ah);
-
-        if (pat) {
-          ctx.globalCompositeOperation = "overlay";
-          ctx.globalAlpha = 0.45;
-          ctx.fillStyle = pat;
-          ctx.fillRect(-aw / 2, -ah / 2, aw, ah);
-        }
         ctx.restore();
       } else {
         ctx.save();
@@ -316,17 +321,35 @@
     document.getElementById("ur-rs-garment").addEventListener("change", function (e) {
       currentGarment = GARMENTS[parseInt(e.target.value, 10) || 0];
       artOffset = { x: 0, y: 0 };
-      loadGarmentImage();
+      renderCanvas();
     });
 
+    // Automatically remove solid white backgrounds from uploaded JPG/PNGs so only the artwork prints
     document.getElementById("ur-rs-upload").addEventListener("change", function (e) {
       const f = e.target.files[0];
       if (!f) return;
       const reader = new FileReader();
       reader.onload = function (ev) {
-        artImg = new Image();
-        artImg.onload = function () { artOffset = { x: 0, y: 0 }; renderCanvas(); };
-        artImg.src = ev.target.result;
+        const raw = new Image();
+        raw.onload = function () {
+          const tmp = document.createElement("canvas");
+          tmp.width = raw.naturalWidth;
+          tmp.height = raw.naturalHeight;
+          const tCtx = tmp.getContext("2d");
+          tCtx.drawImage(raw, 0, 0);
+          const imgData = tCtx.getImageData(0, 0, tmp.width, tmp.height);
+          const d = imgData.data;
+          for (let i = 0; i < d.length; i += 4) {
+            if (d[i] > 240 && d[i + 1] > 240 && d[i + 2] > 240) {
+              d[i + 3] = 0;
+            }
+          }
+          tCtx.putImageData(imgData, 0, 0);
+          artImg = new Image();
+          artImg.onload = function () { artOffset = { x: 0, y: 0 }; renderCanvas(); };
+          artImg.src = tmp.toDataURL("image/png");
+        };
+        raw.src = ev.target.result;
       };
       reader.readAsDataURL(f);
     });
