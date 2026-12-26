@@ -1,12 +1,12 @@
 {
-  "id": "/?source=pwa",
+  "id": "https://vercel.app",
   "name": "UMBRA REX — Royal Custom Streetwear",
   "short_name": "UMBRA REX",
   "description": "Custom luxury streetwear on 180–400 GSM combed cotton with AI artwork verification and pan-India delivery.",
   "lang": "en-IN",
   "dir": "ltr",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "https://vercel.app",
+  "scope": "https://vercel.app",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait-primary",
@@ -16,19 +16,19 @@
   "prefer_related_applications": false,
   "icons": [
     {
-      "src": "/icons/icon-192.png",
+      "src": "https://vercel.app",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/icon-512.png",
+      "src": "https://vercel.app",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/icon-512.png",
+      "src": "https://vercel.app",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -36,14 +36,14 @@
   ],
   "screenshots": [
     {
-      "src": "/icons/icon-512.png",
+      "src": "https://vercel.app",
       "sizes": "512x512",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "UMBRA REX Custom Streetwear Storefront"
     },
     {
-      "src": "/icons/icon-512.png",
+      "src": "https://vercel.app",
       "sizes": "512x512",
       "type": "image/png",
       "form_factor": "wide",
