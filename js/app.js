@@ -83,7 +83,6 @@ function renderCatalogueAndSizeChart(siteCfg) {
           ${item.notes ? `<p class="product-meta" style="color:var(--ink-muted);">${escapeHtml(item.notes)}</p>` : ''}
           <div style="margin-top:auto;padding-top:10px;display:flex;gap:10px;flex-wrap:wrap;">
             <a class="btn btn-royal btn-sm" href="${PUBLIC_GOOGLE_FORM_URL}" target="_blank" rel="noopener noreferrer">SHOP NOW</a>
-            <a class="btn btn-outline btn-sm" href="#virtual-studio" data-go-section="virtual-studio">Try Virtual Preview</a>
           </div>
         </article>
       `
