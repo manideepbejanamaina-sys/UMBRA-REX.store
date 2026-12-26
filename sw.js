@@ -10,7 +10,6 @@ const APP_SHELL = [
   './js/cart-drawer.js',
   './js/ai-assistant.js',
   './js/royal-bg.js'
-  `js/realistic-studio.js`
 ];
 
 self.addEventListener('install', (event) => {
