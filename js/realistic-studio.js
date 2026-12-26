@@ -234,58 +234,59 @@
       ctx.drawImage(off, 0, 0);
       ctx.restore();
 
-      // Draw UMBRA REX Brand Strip at selected position
+          // 1. Draw UMBRA REX Brand Strip ONLY when selected in dropdown (hidden if "none")
       var brandPosEl = document.getElementById("ur-rs-brandpos");
       var brandPos = brandPosEl ? brandPosEl.value : "lc";
-      if (brandPos !== "none") {
+      if (brandPos && brandPos !== "none") {
         var coords = {
-          lc:  { x: W * 0.56, y: H * 0.28, w: 56, h: 18 },
+          lc:  { x: W * 0.57, y: H * 0.25, w: 54, h: 17 },
           nk:  { x: W * 0.45, y: H * 0.21, w: 52, h: 16 },
-          sl:  { x: W * 0.16, y: H * 0.34, w: 46, h: 15 },
-          leg: { x: W * 0.56, y: H * 0.40, w: 52, h: 17 }
-        }[brandPos] || { x: W * 0.56, y: H * 0.28, w: 56, h: 18 };
+          sl:  { x: W * 0.15, y: H * 0.33, w: 46, h: 15 },
+          leg: { x: W * 0.56, y: H * 0.38, w: 52, h: 17 }
+        }[brandPos];
 
-        ctx.save();
-        if (brandStripImg && brandStripImg.complete && brandStripImg.naturalWidth > 0) {
-          ctx.globalAlpha = 0.94;
-          ctx.drawImage(brandStripImg, coords.x, coords.y, coords.w, coords.h);
-        } else {
-          ctx.fillStyle = "rgba(15, 16, 22, 0.88)";
-          ctx.strokeStyle = "#d4af37";
-          ctx.lineWidth = 1;
-          ctx.fillRect(coords.x, coords.y, coords.w, coords.h);
-          ctx.strokeRect(coords.x, coords.y, coords.w, coords.h);
-          ctx.fillStyle = "#f4df9a";
-          ctx.font = "bold 7.5px Arial";
-          ctx.textAlign = "center";
-          ctx.fillText("UMBRA REX", coords.x + coords.w / 2, coords.y + 11);
+        if (coords) {
+          ctx.save();
+          if (brandStripImg && brandStripImg.complete && brandStripImg.naturalWidth > 0) {
+            ctx.globalAlpha = 0.95;
+            ctx.drawImage(brandStripImg, coords.x, coords.y, coords.w, coords.h);
+          } else {
+            ctx.fillStyle = "rgba(12, 13, 18, 0.92)";
+            ctx.strokeStyle = "#d4af37";
+            ctx.lineWidth = 1.1;
+            ctx.fillRect(coords.x, coords.y, coords.w, coords.h);
+            ctx.strokeRect(coords.x, coords.y, coords.w, coords.h);
+            ctx.fillStyle = "#f4df9a";
+            ctx.font = "bold 7.5px Arial";
+            ctx.textAlign = "center";
+            ctx.fillText("UMBRA REX", coords.x + coords.w / 2, coords.y + 11);
+          }
+          ctx.restore();
         }
-        ctx.restore();
       }
 
-      // Draw customer artwork cleanly blended into fabric
+      // 2. Draw customer artwork filling the print zone cleanly inside the garment
       const z = currentGarment.zone;
+      const boxW = W * z.w * artScale;
+      const boxH = H * z.h * artScale;
       const cx = W * (z.x + z.w / 2) + artOffset.x;
       const cy = H * (z.y + z.h / 2) + artOffset.y;
-      const maxW = W * z.w * artScale;
-      const maxH = H * z.h * artScale;
 
       if (artImg && artImg.complete && artImg.naturalWidth > 0) {
-        const ar = Math.min(maxW / artImg.naturalWidth, maxH / artImg.naturalHeight);
-        const aw = artImg.naturalWidth * ar;
-        const ah = artImg.naturalHeight * ar;
         const finish = document.getElementById("ur-rs-finish").value;
-
         ctx.save();
+        drawBlankGarmentSilhouette(ctx, W, H, currentGarment.id);
+        ctx.clip();
+
         ctx.translate(cx, cy);
         ctx.rotate((artRot * Math.PI) / 180);
         if (currentColor.light && finish === "dtg") {
           ctx.globalCompositeOperation = "multiply";
           ctx.globalAlpha = 0.92;
         } else {
-          ctx.globalAlpha = finish === "dtg" ? 0.88 : 0.96;
+          ctx.globalAlpha = finish === "dtg" ? 0.90 : 0.98;
         }
-        ctx.drawImage(artImg, -aw / 2, -ah / 2, aw, ah);
+        ctx.drawImage(artImg, -boxW / 2, -boxH / 2, boxW, boxH);
         ctx.restore();
       } else {
         ctx.save();
@@ -299,9 +300,8 @@
         ctx.fillText("UPLOAD ARTWORK TO PREVIEW", W * (z.x + z.w / 2), H * (z.y + z.h / 2));
         ctx.restore();
       }
-    }
-
-    canvas.addEventListener("mousedown", function (e) {
+      
+      canvas.addEventListener("mousedown", function (e) {
       if (!artImg) return;
       dragging = true;
       canvas.style.cursor = "grabbing";
@@ -333,18 +333,38 @@
         const raw = new Image();
         raw.onload = function () {
           const tmp = document.createElement("canvas");
-          tmp.width = raw.naturalWidth;
-          tmp.height = raw.naturalHeight;
+          const w = tmp.width = raw.naturalWidth;
+          const h = tmp.height = raw.naturalHeight;
           const tCtx = tmp.getContext("2d");
           tCtx.drawImage(raw, 0, 0);
-          const imgData = tCtx.getImageData(0, 0, tmp.width, tmp.height);
+          const imgData = tCtx.getImageData(0, 0, w, h);
           const d = imgData.data;
-          for (let i = 0; i < d.length; i += 4) {
-            if (d[i] > 240 && d[i + 1] > 240 && d[i + 2] > 240) {
-              d[i + 3] = 0;
+
+          // Sample top-left corner pixel to remove white, cream, or off-white outer backgrounds
+          const bgR = d[0], bgG = d[1], bgB = d[2];
+          const isLightBg = (bgR > 195 && bgG > 195 && bgB > 190);
+
+          if (isLightBg) {
+            const visited = new Uint8Array(w * h);
+            const stack = [0, w - 1, (h - 1) * w, h * w - 1];
+            while (stack.length > 0) {
+              const idx = stack.pop();
+              if (idx < 0 || idx >= w * h || visited[idx]) continue;
+              visited[idx] = 1;
+              const p = idx * 4;
+              const diff = Math.abs(d[p] - bgR) + Math.abs(d[p + 1] - bgG) + Math.abs(d[p + 2] - bgB);
+              if (diff < 65) {
+                d[p + 3] = 0;
+                const x = idx % w, y = (idx / w) | 0;
+                if (x > 0) stack.push(idx - 1);
+                if (x < w - 1) stack.push(idx + 1);
+                if (y > 0) stack.push(idx - w);
+                if (y < h - 1) stack.push(idx + w);
+              }
             }
+            tCtx.putImageData(imgData, 0, 0);
           }
-          tCtx.putImageData(imgData, 0, 0);
+
           artImg = new Image();
           artImg.onload = function () { artOffset = { x: 0, y: 0 }; renderCanvas(); };
           artImg.src = tmp.toDataURL("image/png");
