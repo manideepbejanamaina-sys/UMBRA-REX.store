@@ -16,19 +16,19 @@
   "prefer_related_applications": false,
   "icons": [
     {
-      "src": "/icons/icon-192.png",
+      "src": "/launchericon-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/icon-512.png",
+      "src": "/launchericon-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/icon-512.png",
+      "src": "/launchericon-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -36,14 +36,14 @@
   ],
   "screenshots": [
     {
-      "src": "/icons/icon-512.png",
+      "src": "/launchericon-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "form_factor": "narrow",
       "label": "UMBRA REX Custom Streetwear Storefront"
     },
     {
-      "src": "/icons/icon-512.png",
+      "src": "/launchericon-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "form_factor": "wide",
